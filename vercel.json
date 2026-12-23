@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "regions": [
+    "lhr1"
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/release-reservations",
+      "schedule": "0 3 * * *"
+    },
+    {
+      "path": "/api/cron/email-outbox",
+      "schedule": "0 4 * * *"
+    }
+  ]
+}

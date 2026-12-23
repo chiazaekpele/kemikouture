@@ -1,0 +1,353 @@
+@import "tailwindcss";
+
+/*
+ * Kemikouture tokens. Brand colours from the discovery form (23 Dec 2026):
+ * pink, white, black. The shop is set like a glossy fashion magazine: white
+ * paper, black ink, her logo's hot pink as printed slabs. Butter and lilac come
+ * from the logo's ring and appear only on the round price sticker.
+ */
+:root {
+  --paper: #ffffff; /* page */
+  --wash: #fff0f8; /* faint pink panels */
+  --pink: #ff66c4; /* logo pink: slabs, add-to-bag, highlights (black text on it) */
+  --pink-ink: #b0157a; /* pink that reads as text on white */
+  --butter: #fff5af;
+  --lilac: #ffabf7;
+  --rule: #e4dde1; /* hairlines; strong rules use ink */
+  --muted: #5d5660; /* secondary text */
+  --ink: #0a0a0a; /* type, rules, buttons */
+  --ink-soft: #2b2b2b;
+  --on-ink: #ffffff;
+  --body: #0a0a0a;
+  --danger: #c0262d;
+  --success: #1f7a45;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-wash: var(--wash);
+  --color-pink: var(--pink);
+  --color-pink-ink: var(--pink-ink);
+  --color-butter: var(--butter);
+  --color-lilac: var(--lilac);
+  --color-rule: var(--rule);
+  --color-muted: var(--muted);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-on-ink: var(--on-ink);
+  --color-body: var(--body);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+
+  --font-display: var(--font-bodoni);
+  --font-sans: var(--font-schibsted);
+
+  --tracking-label: 0.06em;
+}
+
+html {
+  color-scheme: light;
+  -webkit-tap-highlight-color: transparent; /* presses show their own :active state instead */
+  -webkit-text-size-adjust: 100%;
+}
+
+/* A shopping page is a document, so phones keep pull-to-refresh; only mouse
+   and trackpad users lose the whole-page rubber band. */
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+::selection {
+  background: var(--pink);
+  color: var(--ink);
+}
+
+body {
+  background: var(--paper);
+  color: var(--body);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* In the base layer so fields, which show their own soft ring, can opt out. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+}
+
+/* The sticky header must not cover whatever has focus or a jumped-to anchor. */
+html {
+  scroll-padding-top: 6rem;
+}
+
+@layer base {
+  /* Controls fire on the first tap (no double-tap-zoom wait) and a long press
+     doesn't select their label. Content text stays selectable. */
+  a,
+  button,
+  [role="button"],
+  summary,
+  label {
+    touch-action: manipulation;
+  }
+  button,
+  [role="button"],
+  summary {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* iOS zooms into any field under 16px and never zooms back out. Admin forms
+     use smaller text on desktop; on touch screens every field is 16px. */
+  @media (pointer: coarse) {
+    input,
+    textarea,
+    select {
+      font-size: max(16px, 1em) !important;
+    }
+  }
+
+  /* Windows high-contrast and dark modes otherwise repaint native selects. */
+  select {
+    background-color: white;
+    color: var(--body);
+  }
+
+  /* Phones in landscape: keep content clear of the notch. */
+  body {
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10;
+}
+
+/* Small quiet label: form fields, menus, small headings. Sentence case keeps it calm. */
+@utility label {
+  @apply text-[0.8125rem] font-semibold;
+}
+
+/* Heading scale: every title uses one of these. Bodoni Moda, set heavy and
+   tight like a magazine masthead; italics carry the playful cover lines. */
+@utility title-hero {
+  @apply font-display text-5xl font-black leading-[0.9] tracking-[-0.03em] text-balance sm:text-6xl lg:text-7xl;
+}
+
+@utility title-page {
+  @apply font-display text-4xl font-black leading-[0.95] tracking-[-0.025em] text-balance sm:text-5xl;
+}
+
+@utility title-section {
+  @apply font-display text-3xl font-extrabold leading-none tracking-[-0.02em] text-balance sm:text-4xl;
+}
+
+@utility title-card {
+  @apply font-display text-xl font-bold leading-tight text-pretty sm:text-2xl;
+}
+
+/* A cover line: italic serif on a printed slab. */
+@utility cover-line {
+  @apply font-display font-bold italic leading-[1.02] tracking-[-0.01em];
+}
+
+/* The issue strip under a masthead: drop, date, count between two rules. */
+@utility issue-strip {
+  @apply flex items-center justify-between gap-3 border-y border-ink border-t-2 py-1.5 text-[0.6875rem] font-bold uppercase tracking-[var(--tracking-label)];
+}
+
+/* Lining numbers for prices and codes. */
+@utility figures {
+  font-variant-numeric: lining-nums;
+}
+
+/* Text link with a trailing arrow that nudges forward on hover. */
+@utility link-arrow {
+  @apply inline-flex items-center gap-2 text-sm font-bold underline decoration-2 underline-offset-4 after:transition-transform after:content-['→'] hover:decoration-pink hover:after:translate-x-1;
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 px-6 py-3 text-[0.9375rem] font-bold disabled:cursor-not-allowed disabled:opacity-50;
+  /* Colour eases slowly; the press answers at once, when the finger lands. */
+  transition:
+    color 300ms ease,
+    background-color 300ms ease,
+    border-color 300ms ease,
+    scale 120ms ease-out;
+  &:active:not(:disabled) {
+    scale: 0.97;
+  }
+}
+
+@utility btn-primary {
+  @apply btn bg-ink text-on-ink hover:bg-ink-soft;
+}
+
+/* The buying action: logo pink with black type. */
+@utility btn-pink {
+  @apply btn bg-pink text-ink hover:bg-[#ff4fb9];
+}
+
+@utility btn-secondary {
+  @apply btn border-2 border-ink text-ink hover:bg-ink hover:text-paper;
+}
+
+@utility input {
+  @apply w-full rounded-none border border-ink/35 bg-white px-4 py-3 text-base text-body placeholder:text-muted transition-[border-color,box-shadow] duration-200 focus:border-ink focus:outline-none focus:ring-3 focus:ring-pink aria-invalid:border-danger;
+}
+
+/* Menu items settle into place one after another (delay set inline). */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+
+@utility rise-in {
+  animation: rise-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+
+/*
+ * View transitions (see components/motion.tsx). Soft and short: things fade
+ * and rise a few pixels, never slide across the screen. Leaving is quicker than
+ * arriving so the two never compete.
+ */
+:root {
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-rise {
+  from {
+    transform: translateY(12px);
+  }
+}
+
+@keyframes vt-shrink {
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+::view-transition-old(.placeholder-out) {
+  animation: 150ms ease-out both vt-fade reverse;
+}
+
+::view-transition-new(.reveal) {
+  animation:
+    260ms ease-out 80ms both vt-fade,
+    420ms var(--ease-soft) both vt-rise;
+}
+
+/* Product photo: grid → product page. */
+::view-transition-group(.morph) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease-soft);
+}
+
+::view-transition-image-pair(.morph) {
+  animation-name: vt-soften;
+}
+
+@keyframes vt-soften {
+  30% {
+    filter: blur(3px);
+  }
+}
+
+::view-transition-new(.item-in) {
+  animation:
+    240ms ease-out 60ms both vt-fade,
+    360ms var(--ease-soft) both vt-rise;
+}
+
+::view-transition-old(.item-out) {
+  animation: 180ms ease-in both vt-shrink;
+}
+
+::view-transition-group(*) {
+  animation-timing-function: var(--ease-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/*
+ * Home hero entrance, beside-the-words video layout only (md and up), once per
+ * load. The video frame leads: it opens from a slightly inset, softer crop.
+ * The words follow, each starting a little sooner and travelling less than the
+ * one before; the backdrop fades in place. Done in under a second.
+ */
+@keyframes hero-open {
+  from {
+    clip-path: inset(4% 4% 4% 4% round 1.75rem);
+    scale: 1.03;
+  }
+  to {
+    clip-path: inset(0 round 1rem);
+    scale: 1;
+  }
+}
+
+@keyframes hero-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--rise, 0.75rem);
+  }
+}
+
+@media (min-width: 48rem) {
+  .hero-enter-frame {
+    animation: hero-open 800ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .hero-enter-backdrop {
+    animation: hero-appear 700ms ease-out both;
+  }
+  .hero-enter-title {
+    --rise: 1rem;
+    animation: hero-rise 650ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+  }
+  .hero-enter-line {
+    --rise: 0.625rem;
+    animation: hero-rise 550ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
+  }
+  .hero-enter-action {
+    --rise: 0.375rem;
+    animation: hero-rise 500ms cubic-bezier(0.16, 1, 0.3, 1) 330ms both;
+  }
+}
+
+@media (min-width: 48rem) and (prefers-reduced-motion: reduce) {
+  .hero-enter-frame,
+  .hero-enter-backdrop,
+  .hero-enter-title,
+  .hero-enter-line,
+  .hero-enter-action {
+    animation: hero-appear 300ms ease-out both;
+  }
+}
