@@ -6,7 +6,7 @@ The brief is Kemikouture's answers on the "E-Commerce Website Discovery Form" (G
 
 ## Stack
 
-Next.js 16 · TypeScript · Tailwind CSS v4 · Prisma · Neon Postgres + Neon Auth · Cloudinary (photos) · Paystack (payments) · Vercel
+Next.js 16 · TypeScript · Tailwind CSS v4 · Prisma · Neon Postgres + Neon Auth · Cloudinary (photos) · bank transfer + WhatsApp (payments) · Vercel
 
 ## Database
 
@@ -27,7 +27,11 @@ npm run db:migrate       # create/apply Prisma migrations
 npm run db:seed          # sample products (labelled "Sample"), removed by npm run db:unseed
 ```
 
-`.env.local` (git-ignored) holds `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `NEON_AUTH_BASE_URL`, `NEON_AUTH_COOKIE_SECRET` and `NEXT_PUBLIC_SITE_URL`. Locally `PAYMENT_PROVIDER=test` uses a simulated payment page; production uses `PAYMENT_PROVIDER=paystack` with `PAYSTACK_SECRET_KEY`. Photo uploads need `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET`. See `.env.example`.
+`.env.local` (git-ignored) points at the Neon **dev** branch (`br-nameless-term-bo0vp63b`, its own Neon Auth), so local work and browser tests never touch the live shop. `.env.live` (git-ignored) holds the live (`main` branch) values for maintenance scripts, e.g. `set -a; . ./.env.live; set +a; npm run db:unseed`. Payments are bank transfers (`PAYMENT_PROVIDER=transfer`); `PAYMENT_PROVIDER=test` gives a simulated payment page in local development only. Photo and receipt uploads need `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET`. See `.env.example`.
+
+## Hosting
+
+Vercel project `kemikouture` (team anokwu-chiaza-s-projects, region iad1, next to the Neon database in us-east-2), connected to GitHub: every push to `main` deploys. Production uses the Neon `main` branch; previews use the `dev` branch. The free plan runs `vercel.json` crons once a day, so expired stock holds are also released whenever someone views a product, adds to bag or checks out (`releaseExpiredHolds`). Commit as the chiazaekpele GitHub noreply email, or Vercel won't build.
 
 ## Shop
 

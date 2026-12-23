@@ -3,7 +3,7 @@ import { isAuthorisedCron } from "@/lib/cron";
 import { db } from "@/lib/db";
 import { sendPendingEmails } from "@/lib/email/outbox";
 
-// Hourly (netlify/functions): retry emails that failed to send (TRD §11).
+// Daily (vercel.json): retry emails that failed to send (TRD §11).
 export async function GET(request: Request) {
   await connection();
   if (!isAuthorisedCron(request)) return new Response("Unauthorized", { status: 401 });

@@ -81,6 +81,7 @@ export async function startCheckout(input: {
   address: ShippingAddress;
   deliveryZoneId: string;
 }) {
+  await releaseExpiredHolds();
   // A customer's earlier unpaid attempts would otherwise keep holding stock.
   // A transfer they've already sent proof for is waiting on the owner, so it stays.
   const stale = await db.order.findMany({
@@ -196,6 +197,30 @@ export async function startCheckout(input: {
   }
 }
 
+let lastSweep = 0;
+
+/**
+ * Frees stock held by unpaid orders whose hold has run out, so a one-off piece
+ * goes back on sale promptly. Vercel's free plan runs scheduled jobs only once
+ * a day, so this also runs when someone views a product, adds to bag or checks
+ * out; at most once a minute per server, and a single quick query when nothing
+ * has expired.
+ */
+export async function releaseExpiredHolds() {
+  if (Date.now() - lastSweep < 60_000) return;
+  lastSweep = Date.now();
+  try {
+    const expired = await db.order.findMany({
+      where: { status: "PENDING_PAYMENT", reservationExpiresAt: { lt: new Date() } },
+      select: { id: true },
+      take: 50,
+    });
+    for (const o of expired) await releaseOrder(o.id, "Reservation expired without payment", "ABANDONED");
+  } catch (err) {
+    console.error("releasing expired holds failed", err);
+  }
+}
+
 /** Cancels a PENDING_PAYMENT order and returns its reserved stock. Idempotent. */
 export async function releaseOrder(orderId: string, note: string, paymentStatus: "FAILED" | "ABANDONED") {
   await db.$transaction(async (tx) => {
@@ -223,6 +248,11 @@ export async function releaseOrder(orderId: string, note: string, paymentStatus:
     });
     await tx.payment.updateMany({ where: { orderId, status: "PENDING" }, data: { status: paymentStatus } });
   });
+  // Listings show the freed stock. Not allowed while a page is rendering; the
+  // listing cache then catches up within minutes.
+  try {
+    revalidateTag("catalogue", "max");
+  } catch {}
 }
 
 /**

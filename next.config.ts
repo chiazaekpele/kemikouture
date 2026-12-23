@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const isProd = process.env.NODE_ENV === "production";
 // HTTPS-only headers apply to real deployments, not local `next start` over http.
-const isHttpsDeploy = process.env.NETLIFY === "true";
+const isHttpsDeploy = Boolean(process.env.VERCEL_ENV);
 
 // Content Security Policy (TRD §12). Prerendered pages can't carry per-request
 // nonces, so inline scripts are allowed but every external origin is pinned.

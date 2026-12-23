@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
+import { releaseExpiredHolds } from "@/lib/orders/service";
 import { acknowledgePrices, addItem, setQuantity, type CartActionResult } from "./cart";
 
 const id = z.string().min(1).max(64);
@@ -9,6 +10,7 @@ const id = z.string().min(1).max(64);
 export async function addToCart(variantId: string): Promise<CartActionResult> {
   const parsed = id.safeParse(variantId);
   if (!parsed.success) return { ok: false, error: "Please choose an option." };
+  await releaseExpiredHolds();
   const result = await addItem(parsed.data, 1);
   if (result.ok) revalidatePath("/cart");
   return result;

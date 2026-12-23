@@ -1,6 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { db } from "@/lib/db";
+import { releaseExpiredHolds } from "@/lib/orders/service";
 import { listProducts } from "./queries";
 
 // Product detail data (PRD §7.4). Everything except stock is cached; stock is
@@ -84,6 +85,7 @@ export type VariantStock = Record<
 
 /** Fresh stock for a product's variants. Not cached. */
 export async function getVariantStock(productId: string): Promise<VariantStock> {
+  await releaseExpiredHolds();
   const variants = await db.variant.findMany({
     where: { productId, isActive: true, archivedAt: null },
     select: { id: true, stockOnHand: true, stockReserved: true, lowStockThreshold: true },

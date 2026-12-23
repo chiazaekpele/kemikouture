@@ -7,9 +7,8 @@ import { db } from "@/lib/db";
 
 export async function clientIp() {
   const h = await headers();
-  // Netlify sets x-nf-client-connection-ip itself; x-forwarded-for can carry
-  // values the visitor sent, so it is only the fallback (local development).
-  return h.get("x-nf-client-connection-ip") || h.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  // Vercel sets x-real-ip and overwrites x-forwarded-for with the visitor's address.
+  return h.get("x-real-ip") || h.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
 }
 
 /** Returns true if allowed. `limit` requests per `windowSeconds` for `key`. */
