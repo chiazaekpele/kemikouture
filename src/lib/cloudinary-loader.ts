@@ -12,8 +12,9 @@ export default function cloudinaryLoader({
   width: number;
   quality?: number;
 }) {
-  // Files served from the site itself come in one size; the width is passed only so Next.js sees it was used.
-  if (src.startsWith("/")) return `${src}?w=${width}`;
+  // Placeholder photos served from the site itself come in two sizes: a
+  // 640px copy (name-640.webp) for phones and the full one for larger screens.
+  if (src.startsWith("/")) return width <= 640 && src.endsWith(".webp") ? src.replace(/\.webp$/, "-640.webp") : `${src}?w=${width}`;
   if (src.startsWith("http")) return src;
   return cloudinaryUrl(src, width, quality ?? "auto");
 }
