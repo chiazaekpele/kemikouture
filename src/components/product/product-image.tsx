@@ -16,7 +16,7 @@ type Props = {
 export function ProductImage({ publicId, alt, sizes, priority, className = "" }: Props) {
   if (!publicId || isSampleImage(publicId)) {
     return (
-      <div role="img" aria-label={alt} className={`relative aspect-[4/5] bg-gradient-to-br from-wash via-lilac/50 to-butter/70 ${className}`} />
+      <div {...(alt ? { role: "img", "aria-label": alt } : { "aria-hidden": true })} className={`relative aspect-[4/5] bg-gradient-to-br from-wash via-lilac/50 to-butter/70 ${className}`} />
     );
   }
   return (

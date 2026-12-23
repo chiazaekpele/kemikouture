@@ -11,14 +11,14 @@ export const metadata: Metadata = { title: `Admin sign in · ${site.name}`, robo
 // exists this page creates it; after that it only signs in.
 export default function AdminSignInPage() {
   return (
-    <div className="flex min-h-svh flex-1 items-center justify-center bg-ink px-4 py-16">
+    <main id="main" className="flex min-h-svh flex-1 items-center justify-center bg-ink px-4 py-16">
       <div className="w-full max-w-sm rounded-none bg-paper p-8 shadow-[0_20px_60px_rgba(0,0,0,0.25)] sm:p-10">
         <h1 className="title-card">{site.name} admin</h1>
         <Suspense fallback={<p className="mt-1 text-sm text-muted">Loading…</p>}>
           <Entrance />
         </Suspense>
       </div>
-    </div>
+    </main>
   );
 }
 

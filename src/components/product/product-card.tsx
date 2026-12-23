@@ -24,11 +24,14 @@ export function ProductCard({
   priority,
   sizes = gridSizes,
   large = false,
+  heading: Heading = "h3",
 }: {
   product: ProductCardData;
   priority?: boolean;
   sizes?: string;
   large?: boolean;
+  /** One level below the heading the card sits under. */
+  heading?: "h2" | "h3";
 }) {
   const [first, second] = product.images;
   const soldOut = product.availability === "sold_out";
@@ -53,7 +56,7 @@ export function ProductCard({
           )}
         </div>
         <div className="mt-2.5 space-y-0.5">
-          <h3 title={product.name} className={`line-clamp-2 ${large ? "title-card" : "text-[0.9375rem] font-semibold leading-snug group-hover:underline"}`}>{product.name}</h3>
+          <Heading title={product.name} className={`line-clamp-2 ${large ? "title-card" : "text-[0.9375rem] font-semibold leading-snug group-hover:underline"}`}>{product.name}</Heading>
           <Price
             amount={product.price}
             compareAt={product.compareAtPrice}
@@ -71,12 +74,13 @@ export function ProductCard({
   );
 }
 
-export function ProductGrid({ products }: { products: ProductCardData[] }) {
+/** A page's product grid. Its cards' names are h2s, under the page's h1; pass "h3" when the grid sits under a section heading. */
+export function ProductGrid({ products, heading = "h2" }: { products: ProductCardData[]; heading?: "h2" | "h3" }) {
   return (
     <ul className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-4 lg:grid-cols-4">
       {products.map((p, i) => (
         <li key={p.id}>
-          <ProductCard product={p} priority={i < 4} />
+          <ProductCard product={p} priority={i < 4} heading={heading} />
         </li>
       ))}
     </ul>

@@ -193,7 +193,7 @@ async function Related({ productId, categorySlugs }: { productId: string; catego
     <section aria-labelledby="related" className="container-page py-20">
       <SectionHeading id="related" title="You may also like" action={{ href: "/shop", label: "See all" }} />
       <div className="mt-10">
-        <ProductGrid products={related} />
+        <ProductGrid products={related} heading="h3" />
       </div>
     </section>
   );
