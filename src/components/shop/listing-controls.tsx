@@ -48,7 +48,7 @@ export function SearchBox() {
         name="q"
         type="search"
         defaultValue={params.get("q") ?? ""}
-        placeholder="Search dresses, tops, skirts…"
+        placeholder="Search dresses, tees, sweatpants…"
         className="input rounded-l-full rounded-r-none pl-6"
       />
       <button type="submit" className="btn-primary rounded-l-none px-6">

@@ -101,7 +101,7 @@ async function OrderDetail({ params }: Pick<PageProps<"/account/orders/[orderNum
       </section>
 
       {!address.redacted && (
-        <section aria-labelledby="delivery" className="grid gap-6 bg-wash p-6 text-sm f-sm:grid-cols-2 rounded-none">
+        <section aria-labelledby="delivery" className="grid gap-6 bg-wash p-6 text-sm sm:grid-cols-2 rounded-none">
           <div>
             <h3 id="delivery" className="label text-ink-soft">Delivering to</h3>
             <p className="mt-2 leading-relaxed">{formatAddress(address)}</p>

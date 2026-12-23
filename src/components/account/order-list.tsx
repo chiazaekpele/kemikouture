@@ -11,7 +11,7 @@ export function OrderList({ orders }: { orders: Awaited<ReturnType<typeof listOr
     <ul className="divide-y divide-rule border-y border-rule">
       {orders.map((o) => (
         <li key={o.id}>
-          <Link href={`/account/orders/${o.orderNumber}`} className="flex flex-wrap items-center gap-4 py-5 hover:bg-wash/40 f-sm:flex-nowrap">
+          <Link href={`/account/orders/${o.orderNumber}`} className="flex flex-wrap items-center gap-4 py-5 hover:bg-wash/40 sm:flex-nowrap">
             <div className="flex -space-x-6">
               {o.items.slice(0, 3).map((i, n) => (
                 <div key={n} className="w-14 border-2 border-paper">

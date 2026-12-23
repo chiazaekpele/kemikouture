@@ -31,7 +31,7 @@ async function DropList() {
       {drops.map((d) => (
         <li key={d.id}>
           <Link href={`/drops/${d.number}`} className="group flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4 sm:py-5">
-            <span className="font-display text-[clamp(1.25rem,3.33vw,3rem)] font-black tracking-[-0.02em] group-hover:italic">
+            <span className="font-display text-3xl font-black tracking-[-0.02em] group-hover:italic sm:text-5xl">
               {dropLabel(d.number)}
               {d.title && <em className="font-bold"> {d.title}</em>}
             </span>

@@ -50,7 +50,7 @@ export function AdminMenu() {
           <path d="M3 7h18M3 12h18M3 17h12" />
         </svg>
         <span className="sr-only">Menu</span>
-        {current && <span aria-hidden className="hidden text-sm text-rule f-sm:inline">{current.label}</span>}
+        {current && <span aria-hidden className="hidden text-sm text-rule sm:inline">{current.label}</span>}
       </button>
 
       <dialog

@@ -102,7 +102,7 @@ export function TransferPanel({
           )}
 
           {state.error && !state.fieldErrors && <p role="alert" className="text-sm text-danger">{state.error}</p>}
-          <button className="btn-pink w-full f-sm:w-auto" disabled={pending || uploading > 0}>
+          <button className="btn-pink w-full sm:w-auto" disabled={pending || uploading > 0}>
             {pending ? "Sending…" : "I’ve paid. Send my details"}
           </button>
         </form>

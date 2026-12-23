@@ -78,9 +78,9 @@ export function ProductDetailsForm({
   const err = state.fieldErrors ?? {};
   const isNew = !product?.id;
   return (
-    <form action={action} className="grid gap-5 f-lg:grid-cols-2" noValidate>
+    <form action={action} className="grid gap-5 lg:grid-cols-2" noValidate>
       {product?.id && <input type="hidden" name="productId" value={product.id} />}
-      <Field label="Name" name="name" defaultValue={product?.name} placeholder="e.g. Wine satin midi dress" error={err.name} required className="f-lg:col-span-2" />
+      <Field label="Name" name="name" defaultValue={product?.name} placeholder="e.g. Wine satin midi dress" error={err.name} required className="lg:col-span-2" />
       <Field label="Price (₦)" name="basePrice" inputMode="decimal" defaultValue={kobo(product?.basePrice)} placeholder="15000" error={err.basePrice} required />
       <Field
         label="Original price (₦), optional"
@@ -91,7 +91,7 @@ export function ProductDetailsForm({
         error={err.compareAtPrice}
       />
 
-      <label className="block f-lg:col-span-2">
+      <label className="block lg:col-span-2">
         <span className="label mb-2 block text-ink-soft">Drop</span>
         <select name="dropId" defaultValue={product?.dropId ?? drops.find((d) => !d.released)?.id ?? ""} className="input text-sm">
           <option value="">Not in a drop</option>
@@ -105,7 +105,7 @@ export function ProductDetailsForm({
       </label>
 
       {categories.length > 0 && (
-        <fieldset className="f-lg:col-span-2">
+        <fieldset className="lg:col-span-2">
           <legend className="mb-2 text-[0.8125rem] font-medium tracking-wide text-ink-soft">Category</legend>
           <div className="flex flex-wrap gap-2">
             {categories.map((c) => (
@@ -120,12 +120,12 @@ export function ProductDetailsForm({
 
       {isNew && (
         <>
-          <fieldset className="space-y-3 f-lg:col-span-2">
+          <fieldset className="space-y-3 lg:col-span-2">
             <legend className="mb-1 text-[0.8125rem] font-medium tracking-wide text-ink-soft">Sizes</legend>
             <p className="text-sm text-muted">Tap every size it comes in. One size? Leave these.</p>
             <SizeChoices />
           </fieldset>
-          <fieldset className="space-y-3 f-lg:col-span-2">
+          <fieldset className="space-y-3 lg:col-span-2">
             <legend className="mb-1 text-[0.8125rem] font-medium tracking-wide text-ink-soft">Colours</legend>
             <p className="text-sm text-muted">Tap every colour it comes in, or add your own. One colour? Leave these.</p>
             <ColourChoices />
@@ -133,7 +133,7 @@ export function ProductDetailsForm({
         </>
       )}
 
-      <label className="block f-lg:col-span-2">
+      <label className="block lg:col-span-2">
         <span className="label mb-2 block text-ink-soft">Description</span>
         <textarea name="description" rows={4} defaultValue={product?.description} placeholder="What makes it special, how it fits, how to style it" className="input text-sm" />
       </label>
@@ -145,27 +145,27 @@ export function ProductDetailsForm({
         <span className="label mb-2 block text-ink-soft">Care instructions</span>
         <textarea name="care" rows={2} defaultValue={product?.care ?? ""} placeholder="e.g. Hand wash cold, do not tumble dry" className="input text-sm" />
       </label>
-      <label className="flex items-start gap-2 text-sm f-lg:col-span-2">
+      <label className="flex items-start gap-2 text-sm lg:col-span-2">
         <input type="checkbox" name="isOneOff" defaultChecked={product?.isOneOff} className="mt-0.5 size-4 accent-ink" />
         <span>
           One of a kind (thrift piece)
           <span className="block text-xs text-muted">Customers see “One of a kind”, and it never shows as running low.</span>
         </span>
       </label>
-      <label className="flex items-center gap-2 text-sm f-lg:col-span-2">
+      <label className="flex items-center gap-2 text-sm lg:col-span-2">
         <input type="checkbox" name="isFeatured" defaultChecked={product?.isFeatured} className="size-4 accent-ink" /> Star piece: the big cover photo of its drop on the home page
       </label>
 
-      <details className="f-lg:col-span-2">
+      <details className="lg:col-span-2">
         <summary className="cursor-pointer text-sm text-muted">Search engine &amp; web address</summary>
-        <div className="mt-4 grid gap-5 f-lg:grid-cols-2">
+        <div className="mt-4 grid gap-5 lg:grid-cols-2">
           <Field label="Web address" name="slug" defaultValue={product?.slug} hint="Leave blank and it’s made from the name" error={err.slug} />
           <Field label="Google title" name="seoTitle" maxLength={70} defaultValue={product?.seoTitle ?? ""} hint="Leave blank to use the name" />
-          <Field label="Google description" name="seoDescription" maxLength={160} defaultValue={product?.seoDescription ?? ""} hint="Leave blank to use the description" className="f-lg:col-span-2" />
+          <Field label="Google description" name="seoDescription" maxLength={160} defaultValue={product?.seoDescription ?? ""} hint="Leave blank to use the description" className="lg:col-span-2" />
         </div>
       </details>
 
-      <div className="flex flex-wrap items-center gap-4 f-lg:col-span-2">
+      <div className="flex flex-wrap items-center gap-4 lg:col-span-2">
         <button className="btn-primary" disabled={pending}>
           {pending ? "Saving…" : isNew ? "Continue: photos & stock" : "Save changes"}
         </button>
@@ -218,7 +218,7 @@ export function PublishPanel({
   ];
   const live = status === "ACTIVE";
   return (
-    <div className="space-y-4 rounded-none border border-rule bg-white p-5 f-sm:p-6">
+    <div className="space-y-4 rounded-none border border-rule bg-white p-5 sm:p-6">
       <p className="font-semibold">{live ? "It’s on sale in the shop." : status === "ARCHIVED" ? "Archived: hidden from the shop." : "Draft: customers can’t see it yet."}</p>
       {!hasChoices && (
         // Not a blocker (one-size, one-colour pieces exist), but easy to miss when a piece comes in several.
@@ -353,12 +353,12 @@ function OtherOption({ productId }: { productId: string }) {
   return (
     <details className="border-t border-rule pt-4">
       <summary className="cursor-pointer text-sm text-muted">Another kind of choice (for example Length or Style)</summary>
-      <form action={action} className="mt-4 grid gap-3 f-sm:grid-cols-[160px_1fr_auto] f-sm:items-end">
+      <form action={action} className="mt-4 grid gap-3 sm:grid-cols-[160px_1fr_auto] sm:items-end">
         <input type="hidden" name="productId" value={productId} />
         <Field label="Name" name="name" placeholder="Length" />
         <Field label="Choices, separated by commas" name="values" placeholder="Short, Midi, Maxi" />
         <button className="btn-secondary px-4 py-2.5" disabled={pending}>Add</button>
-        <div className="f-sm:col-span-3"><Result state={state} /></div>
+        <div className="sm:col-span-3"><Result state={state} /></div>
       </form>
     </details>
   );
@@ -505,7 +505,7 @@ export function VariantTable({ productId, variants, hasOptions, grid }: { produc
   );
 }
 
-const qtyInput = "input w-16 px-1 py-2 text-center f-sm:w-20";
+const qtyInput = "input w-16 px-1 py-2 text-center sm:w-20";
 
 function StockGridTable({ grid, variants }: { grid: StockGrid; variants: Variant[] }) {
   const cell = (colourId: string, sizeId: string) => variants.find((v) => v.valueIds.includes(colourId) && v.valueIds.includes(sizeId));
@@ -615,7 +615,7 @@ function VariantRow({ variant: v }: { variant: Variant }) {
           <span className="text-muted"> · {v.stockOnHand} on hand{v.stockReserved ? ` · ${v.stockReserved} in checkouts` : ""}</span>
         </p>
       </div>
-      <form action={action} className="grid gap-3 f-sm:grid-cols-[1.4fr_1fr_1fr_90px_auto_auto] f-sm:items-end">
+      <form action={action} className="grid gap-3 sm:grid-cols-[1.4fr_1fr_1fr_90px_auto_auto] sm:items-end">
         <input type="hidden" name="variantId" value={v.id} />
         <Field label="SKU" name="sku" defaultValue={v.sku} />
         <Field label="Price (₦)" name="price" inputMode="decimal" defaultValue={kobo(v.price)} />
@@ -721,7 +721,7 @@ export function ImageManager({
         <input type="file" accept={PHOTO_ACCEPT} multiple className="sr-only" disabled={uploading} onChange={(e) => upload(e.target.files)} />
       </label>
       {error && <p role="alert" className="text-sm text-danger">{error}</p>}
-      <ul className="grid gap-4 f-sm:grid-cols-2 f-xl:grid-cols-3">
+      <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {images.map((img, i) => (
           <li key={img.id} className="rounded-none border border-rule bg-white p-3">
             <ProductImage publicId={img.publicId} alt={img.alt} sizes="240px" />

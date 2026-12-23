@@ -14,7 +14,7 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
     <div className="flex min-h-full flex-1 flex-col bg-paper">
       <header className="border-b border-rule bg-ink text-paper">
-        <div className="flex h-14 items-center justify-between px-4 f-lg:px-6">
+        <div className="flex h-14 items-center justify-between px-4 lg:px-6">
           <div className="flex items-center gap-4">
             <Suspense fallback={<span className="size-10" />}>
               <AdminMenu />
@@ -29,7 +29,7 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
       </header>
       <Suspense fallback={<div className="p-10 text-muted">Loading…</div>}>
         <Guard>
-          <main id="main" className="mx-auto w-full min-w-0 max-w-7xl flex-1 px-4 py-8 f-lg:px-10">{children}</main>
+          <main id="main" className="mx-auto w-full min-w-0 max-w-7xl flex-1 px-4 py-8 lg:px-10">{children}</main>
         </Guard>
       </Suspense>
     </div>

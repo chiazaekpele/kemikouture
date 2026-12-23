@@ -16,7 +16,7 @@ type Drop = { id: string; number: number; title: string | null; liveAtInput: str
 export function DropForm({ drop, nextNumber }: { drop?: Drop; nextNumber?: number }) {
   const [state, action, pending] = useActionState(saveDrop, {});
   return (
-    <form action={action} className="grid gap-4 f-sm:grid-cols-3">
+    <form action={action} className="grid gap-4 sm:grid-cols-3">
       {drop && <input type="hidden" name="id" value={drop.id} />}
       <Field label="Drop number" name="number" inputMode="numeric" defaultValue={String(drop?.number ?? nextNumber ?? 1)} />
       <Field label="Name, optional" name="title" defaultValue={drop?.title ?? ""} placeholder="e.g. Owambe edit" />
@@ -27,7 +27,7 @@ export function DropForm({ drop, nextNumber }: { drop?: Drop; nextNumber?: numbe
         defaultValue={drop?.liveAtInput ?? ""}
         hint="Shown on the home page as the next drop"
       />
-      <div className="flex items-center gap-3 f-sm:col-span-3">
+      <div className="flex items-center gap-3 sm:col-span-3">
         <button className="btn-primary min-h-10 px-4 py-2" disabled={pending}>{drop ? "Save" : "Add drop"}</button>
         <Result state={state} />
       </div>

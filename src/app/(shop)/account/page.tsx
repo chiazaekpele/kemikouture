@@ -40,7 +40,7 @@ async function Overview() {
         <SignOutButton />
       </div>
 
-      <div className="grid grid-cols-2 gap-3 f-sm:gap-4 f-lg:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
         <Tile href="/account/orders" label="Orders" value={orders.length ? "View history" : "None yet"} />
         <Tile href="/wishlist" label="Wishlist" value={`${saved.length} ${saved.length === 1 ? "piece" : "pieces"}`} />
         <Tile href="/account/profile" label="Addresses" value={`${addresses.length} saved`} />
@@ -67,7 +67,7 @@ async function Overview() {
 
 function Tile({ href, label, value }: { href: string; label: string; value: string }) {
   return (
-    <Link href={href} className="block rounded-none bg-wash p-5 transition-[background-color,scale] duration-200 hover:bg-rule/60 active:scale-[0.98] f-sm:p-6">
+    <Link href={href} className="block rounded-none bg-wash p-5 transition-[background-color,scale] duration-200 hover:bg-rule/60 active:scale-[0.98] sm:p-6">
       <p className="label text-ink-soft">{label}</p>
       <p className="title-card mt-3">{value}</p>
     </Link>

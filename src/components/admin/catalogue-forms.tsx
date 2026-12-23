@@ -34,17 +34,17 @@ type Category = { id: string; name: string; slug: string; description: string | 
 export function CategoryForm({ category }: { category?: Category }) {
   const [state, action, pending] = useActionState(saveCategory, {});
   return (
-    <form action={action} className="grid gap-4 f-sm:grid-cols-2">
+    <form action={action} className="grid gap-4 sm:grid-cols-2">
       {category && <input type="hidden" name="id" value={category.id} />}
       <Field label="Name" name="name" defaultValue={category?.name} />
       <Field label="Web address" name="slug" defaultValue={category?.slug} hint="Leave blank and it’s made from the name" />
-      <Field label="Description" name="description" defaultValue={category?.description ?? ""} className="f-sm:col-span-2" />
-      <PhotoField name="imageUrl" label="Category photo" kind="categories" initial={category?.imageUrl} hint="Portrait (3:4) works best. Shown on the home page." className="f-sm:col-span-2" />
+      <Field label="Description" name="description" defaultValue={category?.description ?? ""} className="sm:col-span-2" />
+      <PhotoField name="imageUrl" label="Category photo" kind="categories" initial={category?.imageUrl} hint="Portrait (3:4) works best. Shown on the home page." className="sm:col-span-2" />
       <Field label="Position" name="sortOrder" inputMode="numeric" defaultValue={String(category?.sortOrder ?? 0)} hint="Lower numbers show first in the menu" />
       <label className="flex items-center gap-2 text-sm">
         <input type="checkbox" name="isVisible" defaultChecked={category?.isVisible ?? true} className="size-4 accent-ink" /> Visible in the shop
       </label>
-      <div className="flex items-center gap-3 f-sm:col-span-2">
+      <div className="flex items-center gap-3 sm:col-span-2">
         <button className="btn-primary px-4 py-2" disabled={pending}>{category ? "Save" : "Add category"}</button>
         <Result state={state} />
       </div>
@@ -81,19 +81,19 @@ export function ZoneForm({ zone }: { zone?: Zone }) {
   const [states, setStates] = useState<Set<string>>(new Set(zone?.states ?? []));
   const toggleAll = (on: boolean) => setStates(new Set(on ? NIGERIAN_STATES : []));
   return (
-    <form action={action} className="grid gap-4 f-sm:grid-cols-2">
+    <form action={action} className="grid gap-4 sm:grid-cols-2">
       {zone && <input type="hidden" name="id" value={zone.id} />}
       <Field label="Name shown at checkout" name="name" defaultValue={zone?.name} placeholder="Lagos mainland" />
       <Field label="Fee (₦)" name="fee" inputMode="decimal" defaultValue={zone ? String(zone.fee / 100) : ""} />
       <Field label="Delivery time" name="etaText" defaultValue={zone?.etaText} placeholder="1–2 working days" />
       <Field label="Position" name="sortOrder" inputMode="numeric" defaultValue={String(zone?.sortOrder ?? 0)} hint="Lower numbers show first at checkout" />
-      <fieldset className="f-sm:col-span-2">
+      <fieldset className="sm:col-span-2">
         <legend className="mb-2 flex items-center gap-4 text-[0.8125rem] font-medium tracking-wide text-ink-soft">
           States
           <button type="button" className="normal-case tracking-normal underline" onClick={() => toggleAll(true)}>All</button>
           <button type="button" className="normal-case tracking-normal underline" onClick={() => toggleAll(false)}>None</button>
         </legend>
-        <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm f-sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm sm:grid-cols-4">
           {NIGERIAN_STATES.map((s) => (
             <label key={s} className="flex items-center gap-2">
               <input
@@ -115,7 +115,7 @@ export function ZoneForm({ zone }: { zone?: Zone }) {
       <label className="flex items-center gap-2 text-sm">
         <input type="checkbox" name="isActive" defaultChecked={zone?.isActive ?? true} className="size-4 accent-ink" /> Offered at checkout
       </label>
-      <div className="flex items-center gap-3 f-sm:col-span-2">
+      <div className="flex items-center gap-3 sm:col-span-2">
         <button className="btn-primary px-4 py-2" disabled={pending}>{zone ? "Save" : "Add delivery option"}</button>
         <Result state={state} />
       </div>

@@ -25,7 +25,7 @@ export default async function OurStoryPage() {
         </div>
         <div className="lg:py-10">
           <h1 className="title-hero border-b-2 border-ink pb-5">{copy.storyTitle || "Our story"}</h1>
-          {lead && <p className="cover-line mt-8 text-[clamp(1.125rem,2.5vw,2.25rem)]">{lead}</p>}
+          {lead && <p className="cover-line mt-8 text-3xl sm:text-4xl">{lead}</p>}
           {rest.length > 0 && (
             <div className="mt-6 max-w-[65ch] space-y-5 text-lg leading-relaxed">
               {rest.map((p) => <p key={p}>{p}</p>)}

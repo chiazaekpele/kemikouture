@@ -61,7 +61,7 @@ async function OrderDetail({ params }: Pick<PageProps<"/admin/orders/[orderNumbe
         </div>
       )}
 
-      <div className="grid gap-6 f-xl:grid-cols-[1fr_380px]">
+      <div className="grid gap-6 xl:grid-cols-[1fr_380px]">
         <div className="space-y-6">
           <Card title="Items">
             <ul className="divide-y divide-rule text-sm">

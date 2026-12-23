@@ -47,7 +47,7 @@ async function Drops() {
       {drops.map((d) => {
         const drafts = d.products.filter((p) => p.status === "DRAFT").length;
         return (
-          <section key={d.id} className="space-y-4 border-2 border-ink bg-white p-5 f-sm:p-6">
+          <section key={d.id} className="space-y-4 border-2 border-ink bg-white p-5 sm:p-6">
             <div className="flex flex-wrap items-baseline justify-between gap-3">
               <h2 className="title-section">
                 {dropLabel(d.number)}

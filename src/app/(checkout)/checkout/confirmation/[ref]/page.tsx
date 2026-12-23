@@ -18,7 +18,7 @@ export const metadata: Metadata = { title: "Order confirmation", robots: { index
 
 export default function ConfirmationPage(props: PageProps<"/checkout/confirmation/[ref]">) {
   return (
-    <section className="container-page max-w-3xl py-12 f-sm:py-16">
+    <section className="container-page max-w-3xl py-12 sm:py-16">
       <Suspense fallback={<div className="h-64 animate-pulse bg-wash" />}>
         <Confirmation params={props.params} />
       </Suspense>
@@ -51,7 +51,7 @@ async function Confirmation({ params }: Pick<PageProps<"/checkout/confirmation/[
             {payment.receiptImageId ? "" : " and attach your receipt screenshot"}.
           </p>
           {settings.whatsapp ? (
-            <a href={`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(text)}`} className="btn-pink mt-8 w-full f-sm:w-auto" target="_blank" rel="noopener noreferrer">
+            <a href={`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(text)}`} className="btn-pink mt-8 w-full sm:w-auto" target="_blank" rel="noopener noreferrer">
               Send to {site.name} on WhatsApp
             </a>
           ) : (
@@ -146,7 +146,7 @@ async function Confirmation({ params }: Pick<PageProps<"/checkout/confirmation/[
         <div className="flex justify-between text-base font-semibold"><dt>Total paid</dt><dd>{formatNaira(order.total)}</dd></div>
       </dl>
 
-      <div className="mt-10 grid gap-6 bg-wash p-6 text-sm f-sm:grid-cols-2 rounded-none">
+      <div className="mt-10 grid gap-6 bg-wash p-6 text-sm sm:grid-cols-2 rounded-none">
         <div>
           <p className="label text-ink-soft">Delivering to</p>
           <p className="mt-2 leading-relaxed">{formatAddress(address)}</p>

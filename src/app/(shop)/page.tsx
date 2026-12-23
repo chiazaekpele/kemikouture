@@ -32,7 +32,7 @@ export default async function HomePage() {
         <Cover copy={copy} star={star} />
         <div className="flex min-h-0 flex-col gap-8 lg:max-h-[min(calc(100svh-15rem),56rem)]">
           {pieces.length > 1 && <Contents pieces={pieces} drop={issue.drop} />}
-          {copy.heroTitle && <p className="cover-line self-start bg-pink px-[1.1vw] py-[0.8vw] text-[clamp(0.9rem,2.5vw,2.25rem)]">{copy.heroTitle}</p>}
+          {copy.heroTitle && <p className="cover-line self-start bg-pink px-4 py-3 text-3xl sm:text-4xl">{copy.heroTitle}</p>}
         </div>
       </section>
 
@@ -44,7 +44,7 @@ export default async function HomePage() {
 
       {(copy.aboutTitle || copy.aboutText) && (
         <section className="container-page mt-24 grid gap-6 border-y-2 border-ink py-12 sm:mt-32 sm:py-16 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-end">
-          {copy.aboutTitle && <h2 className="cover-line text-[clamp(1.25rem,4.17vw,3.75rem)]">{copy.aboutTitle}</h2>}
+          {copy.aboutTitle && <h2 className="cover-line text-4xl sm:text-5xl lg:text-6xl">{copy.aboutTitle}</h2>}
           <div>
             {copy.aboutText && <p className="max-w-md text-lg leading-relaxed">{copy.aboutText}</p>}
             <Link href="/our-story" className="link-arrow mt-6">Our story</Link>
@@ -115,7 +115,7 @@ function Cover({ copy, star }: { copy: SiteCopy; star: Piece | undefined }) {
       </div>
 
       <div className="flex flex-col items-start p-3 sm:p-5">
-        {second && <p className="cover-line max-w-[18ch] self-end bg-paper px-[0.8vw] py-[0.55vw] text-right text-[clamp(0.75rem,1.67vw,1.5rem)]">{second}</p>}
+        {second && <p className="cover-line max-w-[18ch] self-end bg-paper px-3 py-2 text-right text-xl sm:text-2xl">{second}</p>}
       </div>
 
       {star && (
@@ -156,16 +156,15 @@ function PriceSticker({ piece }: { piece: Piece }) {
 /** Desktop: the drop's contents page beside the cover, every piece with its code and price. */
 function Contents({ pieces, drop }: { pieces: Piece[]; drop: DropSummary | null }) {
   return (
-    <nav aria-label="In this drop" className="@container hidden min-h-0 flex-1 lg:flex lg:flex-col">
+    <nav aria-label="In this drop" className="hidden min-h-0 flex-1 lg:flex lg:flex-col">
       <h2 className="title-section border-b-2 border-ink pb-3">Contents</h2>
       <ol className="min-h-0 flex-1 divide-y divide-ink/15 overflow-y-auto">
         {pieces.map((p) => (
           <li key={p.id}>
-            {/* In a narrow column (phones) the price drops under the name so the name stays readable. */}
-            <Link href={`/products/${p.slug}`} className="group grid grid-cols-[3rem_minmax(0,1fr)_auto] items-baseline gap-x-3 py-3 @max-[20rem]:grid-cols-[2.5rem_minmax(0,1fr)] @max-[20rem]:py-2">
-              <span className="figures text-sm font-bold @max-[20rem]:row-span-2">{p.drop ? pieceCode(p.drop.number, p.drop.code) : ""}</span>
-              <span className={`truncate font-semibold group-hover:underline @max-[20rem]:whitespace-normal @max-[20rem]:leading-tight ${p.availability === "sold_out" ? "text-muted line-through" : ""}`}>{p.name}</span>
-              <span className="figures text-sm font-bold @max-[20rem]:col-start-2">{formatNaira(p.price)}</span>
+            <Link href={`/products/${p.slug}`} className="group grid grid-cols-[3rem_minmax(0,1fr)_auto] items-baseline gap-3 py-3">
+              <span className="figures text-sm font-bold">{p.drop ? pieceCode(p.drop.number, p.drop.code) : ""}</span>
+              <span className={`truncate font-semibold group-hover:underline ${p.availability === "sold_out" ? "text-muted line-through" : ""}`}>{p.name}</span>
+              <span className="figures text-sm font-bold">{formatNaira(p.price)}</span>
             </Link>
           </li>
         ))}
@@ -225,7 +224,7 @@ async function Categories({ title }: { title: string }) {
         {categories.map((c) => (
           <li key={c.id}>
             <Link href={`/shop/${c.slug}`} className="group flex items-baseline justify-between gap-4 py-3 sm:py-4">
-              <span className="font-display text-[clamp(1.25rem,3.33vw,3rem)] font-black tracking-[-0.02em] group-hover:italic">{c.name}</span>
+              <span className="font-display text-3xl font-black tracking-[-0.02em] group-hover:italic sm:text-5xl">{c.name}</span>
               <span aria-hidden className="text-xl transition-transform group-hover:translate-x-1">→</span>
             </Link>
           </li>

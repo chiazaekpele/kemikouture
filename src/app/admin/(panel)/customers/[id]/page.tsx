@@ -34,13 +34,13 @@ async function CustomerDetail({ params }: Pick<PageProps<"/admin/customers/[id]"
         <p className="mt-1 text-sm text-muted">Customer since {dateFmt.format(c.createdAt)}</p>
       </div>
 
-      <div className="grid gap-4 f-sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-3">
         <Card title="Lifetime spend"><p className="text-2xl font-semibold">{formatNaira(spent)}</p></Card>
         <Card title="Paid orders"><p className="text-2xl font-semibold">{paidOrders}</p></Card>
         <Card title="Average order"><p className="text-2xl font-semibold">{paidOrders ? formatNaira(Math.round(spent / paidOrders)) : "-"}</p></Card>
       </div>
 
-      <div className="grid gap-4 f-lg:grid-cols-2">
+      <div className="grid gap-4 lg:grid-cols-2">
         <Card title="Contact">
           <dl className="grid grid-cols-[7rem_1fr] gap-y-2 text-sm">
             <dt className="text-muted">Email</dt><dd><a href={`mailto:${c.email}`} className="underline underline-offset-4">{c.email}</a></dd>
