@@ -8,12 +8,12 @@ Her brand colours are pink, white and black. The shop is printed on bubblegum ba
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `paper` | `#ffd6eb` | Page background: bubblegum baby pink (her request, 23 Dec 2026) |
+| `paper` | `#fff0f7` | Page background: pale bubblegum baby pink (her request, 23 Dec 2026) |
 | `ink` / `body` | `#0a0a0a` | Type, 2px rules, primary buttons, footer, next-drop band |
-| `pink` | `#ff66c4` | Logo pink: cover-line slabs, the add/shop button, banner, count badge, selection. Always with black text on it |
+| `pink` | `#ff66c4` | Logo pink: the home page KEMIKOUTURE masthead, cover-line slabs, the add/shop button, banner, count badge, selection. Always with black text on it |
 | `pink-ink` | `#b0157a` | Pink that's readable as text on white (sale prices, "few left") |
 | `butter` → `lilac` | `#fff5af` → `#ffabf7` | The logo ring's gradient. Used only on the round price sticker |
-| `wash` | `#ffe8f3` | Lighter pink panels and photo placeholders |
+| `wash` | `#ffe3f1` | Slightly deeper pink panels and photo placeholders |
 | `rule` | `#f0b4d4` | Pink hairlines. Strong rules use `ink` |
 | `muted` | `#5d5660` | Secondary text |
 

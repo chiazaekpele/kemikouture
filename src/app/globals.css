@@ -8,8 +8,8 @@
  * from the logo's ring and appear only on the round price sticker.
  */
 :root {
-  --paper: #ffd6eb; /* page: bubblegum baby pink */
-  --wash: #ffe8f3; /* lighter pink panels and photo placeholders */
+  --paper: #fff0f7; /* page: pale bubblegum baby pink */
+  --wash: #ffe3f1; /* slightly deeper pink panels and photo placeholders */
   --pink: #ff66c4; /* logo pink: slabs, add-to-bag, highlights (black text on it) */
   --pink-ink: #b0157a; /* pink that reads as text on white */
   --butter: #fff5af;
