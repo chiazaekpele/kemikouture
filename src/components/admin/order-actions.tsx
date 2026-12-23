@@ -22,7 +22,7 @@ export function StatusActions({ orderNumber, next }: { orderNumber: string; next
           <input type="hidden" name="orderNumber" value={orderNumber} />
           <input type="hidden" name="to" value={to} />
           {to === "DISPATCHED" && (
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="grid gap-3 f-sm:grid-cols-3">
               <Field label="Courier" name="courierName" placeholder="e.g. GIG Logistics" />
               <Field label="Tracking number" name="trackingNumber" />
               <Field label="Tracking link" name="trackingUrl" placeholder="https://…" />

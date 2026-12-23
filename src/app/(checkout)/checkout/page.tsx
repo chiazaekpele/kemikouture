@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: "Checkout", robots: { index: false } 
 
 export default function CheckoutPage() {
   return (
-    <section className="container-page py-10 sm:py-14">
+    <section className="container-page py-10 f-sm:py-14">
       <PageHeader title="Checkout" />
       <Suspense fallback={<div className="mt-10 h-96 animate-pulse bg-wash" />}>
         <Checkout />
@@ -53,13 +53,13 @@ async function Checkout() {
 
   return (
     <div className="mt-10">
-      <details className="mb-10 border-y border-rule py-4 lg:hidden">
+      <details className="mb-10 border-y border-rule py-4 f-lg:hidden">
         <summary className="label flex cursor-pointer justify-between">
           Your items ({cart.count}) <span>{formatNaira(cart.subtotal)}</span>
         </summary>
         <Items cart={cart} />
       </details>
-      <div className="hidden lg:block">
+      <div className="hidden f-lg:block">
         <h2 className="label text-ink-soft">Your items</h2>
         <Items cart={cart} />
         <Link href="/cart" className="mt-3 inline-block text-sm text-muted underline underline-offset-4">Edit bag</Link>

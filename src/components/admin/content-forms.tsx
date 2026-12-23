@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useTransition } from "react";
+import { useActionState } from "react";
 import { savePage, updateSettings, updateSiteCopy, type ActionState } from "@/lib/admin/content-actions";
 import type { SiteCopy } from "@/lib/content/site-copy";
 import { changeAdminPassword } from "@/lib/auth/admin-actions";
@@ -18,26 +18,26 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
   const [state, action, pending] = useActionState(updateSettings, {});
   return (
     <form action={action} className="space-y-8">
-      <fieldset className="grid gap-4 sm:grid-cols-3">
-        <legend className="label mb-3 text-ink-soft sm:col-span-3">Contact details (shown on the Contact page)</legend>
+      <fieldset className="grid gap-4 f-sm:grid-cols-3">
+        <legend className="label mb-3 text-ink-soft f-sm:col-span-3">Contact details (shown on the Contact page)</legend>
         <Field label="Email" name="contactEmail" type="email" defaultValue={settings.contactEmail} />
         <Field label="Phone" name="phone" type="tel" defaultValue={settings.phone} />
         <Field label="WhatsApp number" name="whatsapp" defaultValue={settings.whatsapp} hint="Digits with country code, e.g. 2348012345678. Customers send their payment receipts here." />
       </fieldset>
-      <fieldset className="grid gap-4 sm:grid-cols-3">
-        <legend className="label mb-3 text-ink-soft sm:col-span-3">Bank account for payments (shown at checkout; customers can’t check out until all three are filled in)</legend>
+      <fieldset className="grid gap-4 f-sm:grid-cols-3">
+        <legend className="label mb-3 text-ink-soft f-sm:col-span-3">Bank account for payments (shown at checkout; customers can’t check out until all three are filled in)</legend>
         <Field label="Bank" name="bankName" defaultValue={settings.bankName} placeholder="e.g. Moniepoint" />
         <Field label="Account number" name="accountNumber" inputMode="numeric" defaultValue={settings.accountNumber} hint="10 digits" />
         <Field label="Account name" name="accountName" defaultValue={settings.accountName} />
       </fieldset>
-      <fieldset className="grid gap-4 sm:grid-cols-3">
-        <legend className="label mb-3 text-ink-soft sm:col-span-3">Social links (footer and Contact page)</legend>
+      <fieldset className="grid gap-4 f-sm:grid-cols-3">
+        <legend className="label mb-3 text-ink-soft f-sm:col-span-3">Social links (footer and Contact page)</legend>
         <Field label="Instagram" name="instagram" type="url" defaultValue={settings.instagram} placeholder="https://instagram.com/…" />
         <Field label="TikTok" name="tiktok" type="url" defaultValue={settings.tiktok} placeholder="https://tiktok.com/@…" />
         <Field label="Facebook" name="facebook" type="url" defaultValue={settings.facebook} placeholder="https://facebook.com/…" />
       </fieldset>
-      <fieldset className="grid gap-4 sm:grid-cols-2">
-        <legend className="label mb-3 text-ink-soft sm:col-span-2">Notifications</legend>
+      <fieldset className="grid gap-4 f-sm:grid-cols-2">
+        <legend className="label mb-3 text-ink-soft f-sm:col-span-2">Notifications</legend>
         <Field label="Send owner alerts to" name="ownerAlertEmail" type="email" defaultValue={settings.ownerAlertEmail} hint="New orders, low stock and contact messages" />
         <label className="flex items-center gap-2 self-center text-sm">
           <input type="checkbox" name="lowStockAlerts" defaultChecked={settings.lowStockAlerts} className="size-4 accent-ink" /> Email me when an item runs low
@@ -77,7 +77,7 @@ export function PageEditor({ slug, title, body, published }: { slug: string; tit
 
 function TextArea({ label, name, defaultValue, rows = 3, hint }: { label: string; name: string; defaultValue: string; rows?: number; hint?: string }) {
   return (
-    <div className="sm:col-span-2">
+    <div className="f-sm:col-span-2">
       <label className="block">
         <span className="label mb-2 block text-ink-soft">{label}</span>
         <textarea
@@ -95,9 +95,9 @@ function TextArea({ label, name, defaultValue, rows = 3, hint }: { label: string
 
 function Section({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
   return (
-    <fieldset className="grid gap-4 border-t border-rule pt-6 first-of-type:border-t-0 first-of-type:pt-0 sm:grid-cols-2">
+    <fieldset className="grid gap-4 border-t border-rule pt-6 first-of-type:border-t-0 first-of-type:pt-0 f-sm:grid-cols-2">
       <legend className="sr-only">{title}</legend>
-      <div className="sm:col-span-2">
+      <div className="f-sm:col-span-2">
         <p className="title-card">{title}</p>
         {hint && <p className="mt-1 text-sm text-muted">{hint}</p>}
       </div>
@@ -112,8 +112,8 @@ export function SiteCopyForm({ copy }: { copy: SiteCopy }) {
   return (
     <form action={action} className="space-y-8">
       <Section title="Top banner" hint="The thin line above the menu on every shop page.">
-        <Field label="Banner text" name="bannerText" defaultValue={copy.bannerText} className="sm:col-span-2" />
-        <label className="flex items-center gap-2 text-sm sm:col-span-2">
+        <Field label="Banner text" name="bannerText" defaultValue={copy.bannerText} className="f-sm:col-span-2" />
+        <label className="flex items-center gap-2 text-sm f-sm:col-span-2">
           <input type="checkbox" name="bannerEnabled" defaultChecked={copy.bannerEnabled} className="size-4 accent-ink" /> Show the banner
         </label>
       </Section>
@@ -130,7 +130,7 @@ export function SiteCopyForm({ copy }: { copy: SiteCopy }) {
           kind="site"
           initial={copy.heroImage}
           hint="Only shown while there are no pieces on sale yet. A tall (portrait) photo works best."
-          className="sm:col-span-2"
+          className="f-sm:col-span-2"
         />
       </Section>
 
@@ -142,15 +142,15 @@ export function SiteCopyForm({ copy }: { copy: SiteCopy }) {
       </Section>
 
       <Section title="Home page: pink account box" hint="Near the bottom of the home page, inviting customers to make an account. The button opens sign-up.">
-        <PhotoField name="featureImage" label="Photo (optional)" kind="site" initial={copy.featureImage} className="sm:col-span-2" />
+        <PhotoField name="featureImage" label="Photo (optional)" kind="site" initial={copy.featureImage} className="f-sm:col-span-2" />
         <TextArea label="Heading" name="featureTitle" defaultValue={copy.featureTitle} rows={2} />
         <TextArea label="Text" name="featureText" defaultValue={copy.featureText} rows={2} />
         <Field label="Button" name="featureButton" defaultValue={copy.featureButton} />
       </Section>
 
       <Section title="Our story" hint="The Our story page. Leave a blank line between paragraphs.">
-        <PhotoField name="storyImage" label="Photo" kind="site" initial={copy.storyImage} hint="Shown beside your story. A portrait photo works best." className="sm:col-span-2" />
-        <Field label="Title" name="storyTitle" defaultValue={copy.storyTitle} className="sm:col-span-2" />
+        <PhotoField name="storyImage" label="Photo" kind="site" initial={copy.storyImage} hint="Shown beside your story. A portrait photo works best." className="f-sm:col-span-2" />
+        <Field label="Title" name="storyTitle" defaultValue={copy.storyTitle} className="f-sm:col-span-2" />
         <TextArea label="Your story" name="storyBody" defaultValue={copy.storyBody} rows={12} />
       </Section>
 
@@ -169,11 +169,11 @@ export function SiteCopyForm({ copy }: { copy: SiteCopy }) {
 export function ChangePasswordForm() {
   const [state, action, pending] = useActionState(changeAdminPassword, {});
   return (
-    <form action={action} className="grid max-w-xl gap-4 sm:grid-cols-2">
-      <Field label="Current password" name="currentPassword" type="password" autoComplete="current-password" className="sm:col-span-2" />
+    <form action={action} className="grid max-w-xl gap-4 f-sm:grid-cols-2">
+      <Field label="Current password" name="currentPassword" type="password" autoComplete="current-password" className="f-sm:col-span-2" />
       <Field label="New password" name="newPassword" type="password" autoComplete="new-password" hint="At least 10 characters" />
       <Field label="Repeat new password" name="confirmPassword" type="password" autoComplete="new-password" />
-      <div className="flex items-center gap-4 sm:col-span-2">
+      <div className="flex items-center gap-4 f-sm:col-span-2">
         <button className="btn-primary px-5 py-2.5" disabled={pending}>{pending ? "Saving…" : "Change password"}</button>
         {state.error && <p role="alert" className="text-sm text-danger">{state.error}</p>}
         {state.ok && <p role="status" className="text-sm text-success">Password changed. Other devices have been signed out.</p>}

@@ -135,7 +135,7 @@ async function Editor({ params }: Pick<PageProps<"/admin/products/[id]">, "param
 
 function Step({ n, title, hint, done, children }: { n: number; title: string; hint?: string; done: boolean; children: React.ReactNode }) {
   return (
-    <section aria-labelledby={`step-${n}`} className="rounded-none border border-rule bg-white p-5 sm:p-6">
+    <section aria-labelledby={`step-${n}`} className="rounded-none border border-rule bg-white p-5 f-sm:p-6">
       <div className="mb-5 flex items-start gap-3">
         <span
           aria-hidden

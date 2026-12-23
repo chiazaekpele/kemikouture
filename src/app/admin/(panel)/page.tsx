@@ -44,7 +44,7 @@ async function Dashboard() {
         </Card>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 f-sm:grid-cols-2 f-lg:grid-cols-4">
         <Stat label="New, to confirm" value={count("PAID")} href="/admin/orders?status=PAID" />
         <Stat label="Confirmed, to send" value={count("PROCESSING")} href="/admin/orders?status=PROCESSING" />
         <Stat label="In transit" value={count("DISPATCHED")} href="/admin/orders?status=DISPATCHED" />

@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "Your bag", robots: { index: false } 
 
 export default function CartPage() {
   return (
-    <section className="container-page py-12 sm:py-16">
+    <section className="container-page py-12 f-sm:py-16">
       <PageHeader title="Your bag" />
       <Suspense fallback={<Placeholder><div className="mt-10 h-64 animate-pulse rounded-none bg-wash" /></Placeholder>}>
         <Reveal>
@@ -42,7 +42,7 @@ async function Cart() {
   const checkoutHref = user ? "/checkout" : "/auth/sign-in?redirectTo=%2Fcheckout";
 
   return (
-    <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_360px]">
+    <div className="mt-10 grid gap-12 f-lg:grid-cols-[1fr_360px]">
       <div>
         {priceChanged && (
           <form action={acceptPriceChanges} className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-none bg-pink/50 px-4 py-3 text-sm">
@@ -53,7 +53,7 @@ async function Cart() {
         <ul className="divide-y divide-rule border-y border-rule">
           {cart.lines.map((line) => (
             <ListItem key={line.id}>
-            <li className="grid grid-cols-[96px_1fr] gap-4 py-6 sm:grid-cols-[120px_1fr_auto]">
+            <li className="grid grid-cols-[96px_1fr] gap-4 py-6 f-sm:grid-cols-[120px_1fr_auto]">
               <Link href={`/products/${line.productSlug}`} className="overflow-hidden rounded-none">
                 <ProductImage publicId={line.imagePublicId} alt={line.productName} sizes="120px" />
               </Link>
@@ -70,14 +70,14 @@ async function Cart() {
                   <CartLineControls itemId={line.id} quantity={line.quantity} max={Math.min(10, line.available)} />
                 </div>
               </div>
-              <p className="hidden text-right font-medium figures sm:block">{formatNaira(line.lineTotal)}</p>
+              <p className="hidden text-right font-medium figures f-sm:block">{formatNaira(line.lineTotal)}</p>
             </li>
             </ListItem>
           ))}
         </ul>
       </div>
 
-      <aside className="h-fit bg-wash p-6 lg:sticky lg:top-28 rounded-none">
+      <aside className="h-fit bg-wash p-6 f-lg:sticky f-lg:top-28 rounded-none">
         <h2 className="label text-ink-soft">Summary</h2>
         <dl className="mt-6 space-y-3 text-sm figures">
           <div className="flex justify-between"><dt>Subtotal</dt><dd>{formatNaira(cart.subtotal)}</dd></div>

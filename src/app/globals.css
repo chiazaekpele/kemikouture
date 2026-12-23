@@ -44,9 +44,26 @@
   --font-sans: var(--font-schibsted);
 
   --tracking-label: 0.06em;
+
+  /* The browsing pages keep the desktop layout at every width and shrink to
+     fit (root font-size below), so their breakpoints are always on. Bag,
+     checkout, account and admin are forms that must stack on a phone; they
+     use the f- breakpoints, which keep the usual widths. */
+  --breakpoint-sm: 0.01rem; /* tiny steps keep sm < md < lg < xl in the cascade */
+  --breakpoint-md: 0.02rem;
+  --breakpoint-lg: 0.03rem;
+  --breakpoint-xl: 0.04rem;
+  --breakpoint-2xl: 0.05rem;
+  --breakpoint-f-sm: 40rem;
+  --breakpoint-f-md: 48rem;
+  --breakpoint-f-lg: 64rem;
+  --breakpoint-f-xl: 80rem;
 }
 
 html {
+  /* Everything is sized in rem, so the whole layout scales with the screen:
+     full size at 1440px wide and up, never smaller than 12px text. */
+  font-size: clamp(12px, 1.111vw, 16px);
   color-scheme: light;
   -webkit-tap-highlight-color: transparent; /* presses show their own :active state instead */
   -webkit-text-size-adjust: 100%;
@@ -136,19 +153,19 @@ html {
 /* Heading scale: every title uses one of these. Bodoni Moda, set heavy and
    tight like a magazine masthead; italics carry the playful cover lines. */
 @utility title-hero {
-  @apply font-display text-5xl font-black leading-[0.9] tracking-[-0.03em] text-balance sm:text-6xl lg:text-7xl;
+  @apply font-display text-[clamp(1.75rem,5vw,4.5rem)] font-black leading-[0.9] tracking-[-0.03em] text-balance;
 }
 
 @utility title-page {
-  @apply font-display text-4xl font-black leading-[0.95] tracking-[-0.025em] text-balance sm:text-5xl;
+  @apply font-display text-[clamp(1.375rem,3.33vw,3rem)] font-black leading-[0.95] tracking-[-0.025em] text-balance;
 }
 
 @utility title-section {
-  @apply font-display text-3xl font-extrabold leading-none tracking-[-0.02em] text-balance sm:text-4xl;
+  @apply font-display text-[clamp(1.125rem,2.5vw,2.25rem)] font-extrabold leading-none tracking-[-0.02em] text-balance;
 }
 
 @utility title-card {
-  @apply font-display text-xl font-bold leading-tight text-pretty sm:text-2xl;
+  @apply font-display text-[clamp(0.875rem,1.67vw,1.5rem)] font-bold leading-tight text-pretty;
 }
 
 /* A cover line: italic serif on a printed slab. */

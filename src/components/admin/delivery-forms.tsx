@@ -33,13 +33,13 @@ export function AreaPrices({ kind, rows, etaPlaceholder }: { kind: "lga" | "stat
 
       <ul className="divide-y divide-rule overflow-hidden rounded-none border border-rule">
         {rows.map((r) => (
-          <li key={r.name} className="grid items-center gap-2 px-4 py-3 sm:grid-cols-[1fr_9rem_12rem] sm:gap-4">
+          <li key={r.name} className="grid items-center gap-2 px-4 py-3 f-sm:grid-cols-[1fr_9rem_12rem] f-sm:gap-4">
             <div>
               <p className="font-semibold">{r.name}</p>
               {r.hint && <p className="text-xs text-muted">{r.hint}</p>}
             </div>
             <label className="flex items-center gap-2">
-              <span className="text-sm text-muted sm:sr-only">Price</span>
+              <span className="text-sm text-muted f-sm:sr-only">Price</span>
               <span aria-hidden className="text-muted">₦</span>
               <input
                 data-fee
@@ -52,7 +52,7 @@ export function AreaPrices({ kind, rows, etaPlaceholder }: { kind: "lga" | "stat
               />
             </label>
             <label className="flex items-center gap-2">
-              <span className="text-sm text-muted sm:sr-only">Delivery time</span>
+              <span className="text-sm text-muted f-sm:sr-only">Delivery time</span>
               <input name={`eta:${r.name}`} defaultValue={r.eta} placeholder={etaPlaceholder} aria-label={`Delivery time, ${r.name}`} className="input py-2 text-sm" />
             </label>
           </li>

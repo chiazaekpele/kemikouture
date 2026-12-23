@@ -74,7 +74,7 @@ export function ProfileForm({
         <span id="email-note" className="mt-1 block text-xs text-muted">Contact us to change your email address.</span>
       </label>
       <Field label="Phone" name="phone" type="tel" defaultValue={phone} autoComplete="tel" error={err.phone} />
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-5 f-sm:grid-cols-2">
         <StateLgaFields defaultState={stateName} defaultLga={lga} errors={err as Record<string, string>} />
       </div>
       <label className="flex items-start gap-3 text-sm">
@@ -98,13 +98,13 @@ function AddressForm({ address, onDone }: { address?: Address; onDone: () => voi
   const err = state.fieldErrors ?? {};
   const [stateName, setStateName] = useState(address?.state ?? "");
   return (
-    <form action={action} className="grid gap-5 border border-rule bg-white p-5 sm:grid-cols-2 rounded-none" noValidate>
+    <form action={action} className="grid gap-5 border border-rule bg-white p-5 f-sm:grid-cols-2 rounded-none" noValidate>
       {address && <input type="hidden" name="id" value={address.id} />}
-      <Field label="Label (optional)" name="label" placeholder="Home, Office…" defaultValue={address?.label ?? ""} className="sm:col-span-2" />
+      <Field label="Label (optional)" name="label" placeholder="Home, Office…" defaultValue={address?.label ?? ""} className="f-sm:col-span-2" />
       <Field label="Recipient name" name="fullName" defaultValue={address?.fullName} autoComplete="name" error={err.fullName} />
       <Field label="Phone" name="phone" type="tel" defaultValue={address?.phone} autoComplete="tel" error={err.phone} />
-      <Field label="Street address" name="line1" defaultValue={address?.line1} autoComplete="address-line1" error={err.line1} className="sm:col-span-2" />
-      <Field label="Apartment, suite (optional)" name="line2" defaultValue={address?.line2 ?? ""} className="sm:col-span-2" />
+      <Field label="Street address" name="line1" defaultValue={address?.line1} autoComplete="address-line1" error={err.line1} className="f-sm:col-span-2" />
+      <Field label="Apartment, suite (optional)" name="line2" defaultValue={address?.line2 ?? ""} className="f-sm:col-span-2" />
       <Field label="City / town" name="city" defaultValue={address?.city} error={err.city} />
       <label className="block">
         <span className="label mb-2 block text-ink-soft">State</span>
@@ -115,7 +115,7 @@ function AddressForm({ address, onDone }: { address?: Address; onDone: () => voi
         {err.state && <span className="mt-1 block text-xs text-danger">{err.state}</span>}
       </label>
       {stateName && (
-        <label key={stateName} className="block sm:col-span-2">
+        <label key={stateName} className="block f-sm:col-span-2">
           <span className="label mb-2 block text-ink-soft">Local government area</span>
           <select name="lga" defaultValue={address?.lga ?? ""} className="input" aria-invalid={!!err.lga}>
             <option value="">Choose the area</option>
@@ -124,12 +124,12 @@ function AddressForm({ address, onDone }: { address?: Address; onDone: () => voi
           {err.lga && <span className="mt-1 block text-xs text-danger">{err.lga}</span>}
         </label>
       )}
-      <Field label="Nearest landmark (optional)" name="landmark" defaultValue={address?.landmark ?? ""} className="sm:col-span-2" />
-      <label className="flex items-center gap-3 text-sm sm:col-span-2">
+      <Field label="Nearest landmark (optional)" name="landmark" defaultValue={address?.landmark ?? ""} className="f-sm:col-span-2" />
+      <label className="flex items-center gap-3 text-sm f-sm:col-span-2">
         <input type="checkbox" name="isDefault" defaultChecked={address?.isDefault} className="size-4 accent-ink" />
         Use as my default address
       </label>
-      <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
+      <div className="flex flex-wrap items-center gap-4 f-sm:col-span-2">
         <button type="submit" className="btn-primary" disabled={pending}>{pending ? "Saving…" : "Save address"}</button>
         <button type="button" onClick={onDone} className="text-sm underline underline-offset-4">Cancel</button>
         <Status state={state} />
@@ -145,10 +145,10 @@ export function AddressManager({ addresses }: { addresses: Address[] }) {
   return (
     <div className={`space-y-4 ${pending ? "opacity-60" : ""}`}>
       {addresses.length === 0 && editing !== "new" && <p className="text-muted">No saved addresses yet.</p>}
-      <ul className="grid gap-4 md:grid-cols-2">
+      <ul className="grid gap-4 f-md:grid-cols-2">
         {addresses.map((a) =>
           editing === a.id ? (
-            <li key={a.id} className="md:col-span-2"><AddressForm address={a} onDone={() => setEditing(null)} /></li>
+            <li key={a.id} className="f-md:col-span-2"><AddressForm address={a} onDone={() => setEditing(null)} /></li>
           ) : (
             <li key={a.id} className="rounded-none border border-rule p-5 text-sm">
               <div className="flex items-start justify-between gap-3">

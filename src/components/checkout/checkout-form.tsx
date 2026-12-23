@@ -53,7 +53,7 @@ export function CheckoutForm({
   const err = state.fieldErrors ?? {};
 
   return (
-    <form action={action} className="grid gap-12 lg:grid-cols-[1fr_360px]" noValidate>
+    <form action={action} className="grid gap-12 f-lg:grid-cols-[1fr_360px]" noValidate>
       <div className="space-y-10">
         <fieldset>
           <legend className="title-card">Delivery address</legend>
@@ -86,18 +86,18 @@ export function CheckoutForm({
                 <input type="hidden" name="lga" value={selected.lga} />
               ) : (
                 askLga && (
-                  <div className="mt-5 sm:max-w-sm">
+                  <div className="mt-5 f-sm:max-w-sm">
                     <LgaSelect state={currentState} value={lgaName} onChange={(v) => { setLgaName(v); setZoneId(""); }} error={err.lga} />
                   </div>
                 )
               )}
             </>
           ) : (
-            <div className="mt-6 grid gap-5 sm:grid-cols-2">
+            <div className="mt-6 grid gap-5 f-sm:grid-cols-2">
               <Field label="Full name" name="fullName" autoComplete="name" defaultValue={defaultName} error={err.fullName} />
               <Field label="Phone" name="phone" type="tel" autoComplete="tel" defaultValue={defaultPhone} error={err.phone} />
-              <Field label="Street address" name="line1" autoComplete="address-line1" error={err.line1} className="sm:col-span-2" />
-              <Field label="Apartment, suite (optional)" name="line2" autoComplete="address-line2" className="sm:col-span-2" />
+              <Field label="Street address" name="line1" autoComplete="address-line1" error={err.line1} className="f-sm:col-span-2" />
+              <Field label="Apartment, suite (optional)" name="line2" autoComplete="address-line2" className="f-sm:col-span-2" />
               <Field label="City / town" name="city" autoComplete="address-level2" defaultValue={defaultCity} error={err.city} />
               <label className="block">
                 <span className="label mb-2 block text-ink-soft">State</span>
@@ -108,12 +108,12 @@ export function CheckoutForm({
                 {err.state && <span className="mt-1 block text-xs text-danger">{err.state}</span>}
               </label>
               {askLga && (
-                <div className="sm:col-span-2">
+                <div className="f-sm:col-span-2">
                   <LgaSelect state={currentState} value={lgaName} onChange={(v) => { setLgaName(v); setZoneId(""); }} error={err.lga} />
                 </div>
               )}
-              <Field label="Nearest landmark (optional)" name="landmark" className="sm:col-span-2" />
-              <label className="flex items-center gap-3 text-sm sm:col-span-2">
+              <Field label="Nearest landmark (optional)" name="landmark" className="f-sm:col-span-2" />
+              <label className="flex items-center gap-3 text-sm f-sm:col-span-2">
                 <input type="checkbox" name="saveAddress" defaultChecked className="size-4 accent-ink" />
                 Save this address to my account
               </label>
@@ -152,7 +152,7 @@ export function CheckoutForm({
         </fieldset>
       </div>
 
-      <aside className="h-fit bg-wash p-6 lg:sticky lg:top-28 rounded-none">
+      <aside className="h-fit bg-wash p-6 f-lg:sticky f-lg:top-28 rounded-none">
         <h2 className="label text-ink-soft">Order total</h2>
         <dl className="mt-6 space-y-3 text-sm">
           <div className="flex justify-between"><dt>Subtotal</dt><dd>{formatNaira(subtotal)}</dd></div>

@@ -15,22 +15,22 @@ export async function ProductListing({ searchParams, category }: Props) {
   const hasFacets = facets.sizes.length > 0 || facets.colours.length > 0 || facets.priceRange;
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[220px_1fr]">
+    <div className="grid gap-10 f-lg:grid-cols-[220px_1fr]">
       {hasFacets && (
         <aside aria-label="Filters">
           {/* Collapsible on mobile, always open on desktop. */}
-          <details className="group border-y border-rule py-4 lg:border-0 lg:py-0" open>
-            <summary className="label flex cursor-pointer list-none items-center justify-between lg:hidden">
+          <details className="group border-y border-rule py-4 f-lg:border-0 f-lg:py-0" open>
+            <summary className="label flex cursor-pointer list-none items-center justify-between f-lg:hidden">
               Filters <span aria-hidden className="group-open:rotate-45 transition-transform">+</span>
             </summary>
-            <div className="mt-6 lg:mt-0">
+            <div className="mt-6 f-lg:mt-0">
               <Filters facets={facets} />
             </div>
           </details>
         </aside>
       )}
 
-      <div className={hasFacets ? "" : "lg:col-span-2"}>
+      <div className={hasFacets ? "" : "f-lg:col-span-2"}>
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <p className="text-sm text-muted" aria-live="polite">
             {total} {total === 1 ? "piece" : "pieces"}
