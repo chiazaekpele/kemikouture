@@ -44,10 +44,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-NG" className={`${bodoni.variable} ${schibsted.variable} h-full antialiased`}>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: WATCHDOG }} />
-      </head>
+      {/* No explicit <head>: Netlify inserts a comment at the top of it, which
+          shifts anything written there and breaks hydration on every page.
+          Metadata is hoisted by React and matched by attributes instead. */}
       <body className="flex min-h-full flex-col">
+        <script dangerouslySetInnerHTML={{ __html: WATCHDOG }} />
         {children}
         <BootMark />
       </body>
