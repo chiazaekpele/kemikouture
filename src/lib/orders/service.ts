@@ -366,15 +366,11 @@ export async function applyVerifiedPayment(verified: VerifiedPayment) {
 }
 
 /**
- * Checks an unpaid order with the provider and applies the result. With
- * cancelIfUnpaid (or once the reservation has expired) an order that still
- * isn't paid is cancelled and its stock released.
- */
-/**
- * Asks the payment provider about an unpaid order and applies the answer.
- * Paystack calls a checkout "abandoned" from the moment it starts until it's
- * paid, so that only cancels the order once the customer has come back from
- * the payment page (`returned`), the order is being replaced, or its hold expired.
+ * Asks the payment provider about an unpaid order and applies the answer. An
+ * order is cancelled and its stock released once its hold expires, when it's
+ * replaced by a new checkout (cancelIfUnpaid), or when the provider reports it
+ * abandoned after the customer came back (returned). Bank transfers always
+ * answer "pending", so only the hold expiring (or the owner) settles them.
  */
 export async function reconcileOrder(orderId: string, opts: { cancelIfUnpaid?: boolean; returned?: boolean } = {}) {
   const order = await db.order.findUnique({

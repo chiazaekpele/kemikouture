@@ -1,48 +1,46 @@
 import { expect, type Page } from "@playwright/test";
 
+export const PASSWORD = "E2e-Password-123";
+
 export async function signUp(page: Page, redirectTo = "/account") {
   const id = `${Date.now()}${Math.floor(Math.random() * 1000)}`;
   const email = `e2e+${id}@example.com`;
   await page.goto(`/auth/sign-up?redirectTo=${encodeURIComponent(redirectTo)}`);
   await page.getByLabel("Full name").fill("E2E Shopper");
-  await page.getByLabel("Username").fill(`e2e_${id}`);
-  await page.getByLabel("Phone number").fill("08012345678");
   await page.getByLabel("Email address").fill(email);
-  await page.getByRole("combobox", { name: /^State/ }).selectOption("Lagos");
-  await page.getByLabel("City / town").fill("Ikeja");
-  await page.getByLabel("Password").fill("E2e-Password-123");
+  await page.getByLabel("Phone number").fill("08012345678");
+  await page.locator("select[name=state]").selectOption("Lagos");
+  await page.locator("select[name=lga]").selectOption("Ikeja");
+  await page.getByLabel("Delivery address").fill("12 Allen Avenue");
+  await page.locator("input[name=password]").fill(PASSWORD);
   await page.getByRole("button", { name: "Create account" }).click();
   await expect(page).toHaveURL(new RegExp(redirectTo.replace(/[?]/g, "\\?")), { timeout: 30_000 });
   return email;
 }
 
-/** Signs in with a username (or, for older accounts, an email). */
-export async function signIn(page: Page, identifier: string, redirectTo = "/account") {
+export async function signIn(page: Page, email: string, redirectTo = "/account") {
   await page.goto(`/auth/sign-in?redirectTo=${encodeURIComponent(redirectTo)}`);
-  await page.getByLabel("Username").fill(identifier);
-  await page.getByLabel("Password").fill("E2e-Password-123");
+  await page.getByLabel("Email address").fill(email);
+  await page.locator("input[name=password]").fill(PASSWORD);
   await page.getByRole("button", { name: "Sign in" }).click();
 }
 
-/** Buys the first in-stock size of the seeded Satin slip dress with the test provider. */
-export async function buyDress(page: Page) {
+export const ORDER_NUMBER = /KK\d{2}-[0-9A-Z]{6}/;
+
+/** Adds the first in-stock size of the seeded Satin slip dress and places the order (bank transfer). */
+export async function placeTransferOrder(page: Page) {
   await page.goto("/products/satin-slip-dress");
   await page.getByRole("group", { name: /^Size/ }).locator("[role=radio]:not([aria-label*='sold out'])").first().click();
   await page.getByRole("button", { name: "Add to bag" }).click();
-  await page.getByRole("dialog", { name: "Added to bag" }).getByRole("link", { name: "Checkout" }).click();
+  await page.getByRole("status", { name: "Added to bag" }).getByRole("link", { name: "Checkout" }).click();
   await expect(page).toHaveURL(/\/checkout$/, { timeout: 30_000 });
-  await page.getByLabel("Phone").fill("08012345678");
-  await page.getByLabel("Street address").fill("12 Sample Street");
-  await page.getByLabel("City / town").fill("Ikeja");
-  await page.getByRole("combobox", { name: /^State/ }).selectOption("Lagos");
-  await page.getByLabel("Local government area").selectOption("Ikeja");
-  await page.getByRole("radio", { name: /^Ikeja/ }).check();
-  await page.getByRole("button", { name: "Pay securely" }).click();
-  await expect(page.getByRole("heading", { name: "Simulated payment" })).toBeVisible({ timeout: 30_000 });
-  await page.getByRole("button", { name: "Pay successfully" }).click();
-  await expect(page.getByText("Payment confirmed")).toBeVisible({ timeout: 30_000 });
-  const text = await page.getByText(/Order MR\d{2}-[0-9A-Z]{6} is confirmed/).innerText();
-  return text.match(/MR\d{2}-[0-9A-Z]{6}/)![0];
+  // Sign-up saves the address; a brand-new address form only shows without one.
+  if (await page.getByLabel("Street address").isVisible()) await page.getByLabel("Street address").fill("12 Allen Avenue");
+  await page.getByRole("radio", { name: /Lagos delivery/ }).check();
+  await page.getByRole("button", { name: "Place order" }).click();
+  await expect(page.getByRole("heading", { name: "Pay by bank transfer" })).toBeVisible({ timeout: 30_000 });
+  const text = await page.getByText(ORDER_NUMBER).first().innerText();
+  return text.match(ORDER_NUMBER)![0];
 }
 
 import { config as loadEnv } from "dotenv";
@@ -77,4 +75,13 @@ export async function resetSiteCopy() {
   } finally {
     await client.end();
   }
+}
+
+/** Places a bank-transfer order for the Satin slip dress and sends a reference, leaving it for the owner to confirm. */
+export async function buyDress(page: Page) {
+  const orderNumber = await placeTransferOrder(page);
+  await page.getByLabel("Transfer reference").fill(`E2E${Date.now()}`);
+  await page.getByRole("button", { name: "I’ve paid. Send my details" }).click();
+  await expect(page.getByRole("heading", { name: "Now send it to us on WhatsApp." })).toBeVisible({ timeout: 30_000 });
+  return orderNumber;
 }

@@ -84,7 +84,7 @@ export async function issueRefund(input: { orderId: string; amountKobo: number; 
   return { status: result.status };
 }
 
-/** Applies a refund webhook from the provider (Paystack refund.processed / refund.failed). */
+/** Applies a refund webhook from a payment provider that sends one (refund.processed / refund.failed). */
 export async function applyRefundEvent(providerReference: string, outcome: "succeeded" | "failed") {
   const refund = await db.refund.findFirst({ where: { providerReference } });
   if (!refund || refund.status !== "PENDING") return;

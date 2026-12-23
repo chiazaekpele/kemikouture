@@ -1,7 +1,7 @@
 // Provider-agnostic payment interface (TRD §7.2). Kemikouture takes manual
 // bank transfers (transfer.ts); all provider-specific code lives behind this.
 
-export type ProviderName = "paystack" | "transfer" | "test";
+export type ProviderName = "transfer" | "test";
 
 export type VerifiedPayment = {
   reference: string;

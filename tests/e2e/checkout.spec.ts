@@ -1,75 +1,71 @@
 import { expect, test, type Page } from "@playwright/test";
-import { signUp as signUpHelper } from "./helpers";
+import { grantOwner, PASSWORD, placeTransferOrder, signUp } from "./helpers";
 
-// Full purchase journey with the development test payment provider.
-// Uses the seeded "Satin slip dress" (sizes S to XL, one colour).
+// Bank-transfer checkout: the customer pays, sends their reference and gets a
+// pre-filled WhatsApp message; the owner confirms or rejects it in the admin.
+// Needs bank details in Admin → Settings on the development database.
 
-async function signUp(page: Page) {
-  return signUpHelper(page, "/products/satin-slip-dress");
+async function sendReference(page: Page, reference: string) {
+  await expect(page.getByText("0123456789")).toBeVisible();
+  await page.getByLabel("Transfer reference").fill(reference);
+  await page.getByRole("button", { name: "I’ve paid. Send my details" }).click();
+  await expect(page.getByRole("heading", { name: "Now send it to us on WhatsApp." })).toBeVisible({ timeout: 30_000 });
 }
 
-async function addSizeToBagAndCheckout(page: Page) {
-  // First size that isn't sold out.
-  await page.getByRole("group", { name: /^Size/ }).locator("[role=radio]:not([aria-label*='sold out'])").first().click();
-  await expect(page.getByText(/In stock|Only \d+ left/)).toBeVisible();
-  await page.getByRole("button", { name: "Add to bag" }).click();
-  const panel = page.getByRole("dialog", { name: "Added to bag" });
-  await expect(panel).toBeVisible();
-  await panel.getByRole("link", { name: "Checkout" }).click();
-  await expect(page).toHaveURL(/\/checkout$/);
+async function adminOrder(browserPage: Page, orderNumber: string) {
+  const ownerPage = await browserPage.context().browser()!.newPage();
+  const email = await signUp(ownerPage);
+  await grantOwner(email);
+  await ownerPage.goto("/admin/sign-in");
+  await ownerPage.locator("input[name=email]").fill(email);
+  await ownerPage.locator("input[name=password]").fill(PASSWORD);
+  await ownerPage.getByRole("button", { name: "Sign in" }).click();
+  await expect(ownerPage).toHaveURL(/\/admin$/, { timeout: 30_000 });
+  await ownerPage.goto(`/admin/orders/${orderNumber}`);
+  return ownerPage;
 }
 
-async function fillAddressAndPay(page: Page) {
-  // Filled in from the sign-up profile.
-  await expect(page.getByLabel("Phone")).toHaveValue("08012345678");
-  await expect(page.getByLabel("City / town")).toHaveValue("Ikeja");
-  await expect(page.getByRole("combobox", { name: /^State/ })).toHaveValue("Lagos");
-  await page.getByLabel("Phone").fill("08012345678");
-  await page.getByLabel("Street address").fill("12 Sample Street");
-  await page.getByLabel("City / town").fill("Ikeja");
-  await page.getByRole("combobox", { name: /^State/ }).selectOption("Lagos");
-  // Lagos delivery is priced by local government area (₦4,000 to start).
-  await expect(page.getByText("Choose your local government area to see delivery options.")).toBeVisible();
-  await page.getByLabel("Local government area").selectOption("Ikeja");
-  await page.getByRole("radio", { name: /^Ikeja/ }).check();
-  await expect(page.getByRole("radio", { name: /^Ikeja/ })).toBeChecked();
-  await page.getByRole("button", { name: "Pay securely" }).click();
-  // Starting checkout reserves stock in a transaction; allow for a slow database link.
-  await expect(page.getByRole("heading", { name: "Simulated payment" })).toBeVisible({ timeout: 30_000 });
-}
+test("customer pays by transfer, gets the WhatsApp message, owner confirms", async ({ page }) => {
+  await signUp(page, "/products/satin-slip-dress");
+  const orderNumber = await placeTransferOrder(page);
+  const reference = `E2E${Date.now()}`;
+  await sendReference(page, reference);
 
-test("guest signs up, buys a dress and sees the confirmation", async ({ page }) => {
-  await signUp(page);
-  await addSizeToBagAndCheckout(page);
-  await fillAddressAndPay(page);
+  // The WhatsApp message carries everything the owner needs.
+  const href = await page.getByRole("link", { name: /on WhatsApp/ }).getAttribute("href");
+  const text = decodeURIComponent(href!.split("text=")[1]);
+  for (const part of [orderNumber, reference, "E2E Shopper", "Satin slip dress", "Lagos delivery", "12 Allen Avenue", "08012345678", "Total paid"]) {
+    expect(text).toContain(part);
+  }
+  expect(href).toContain("wa.me/2348000000000");
 
-  await page.getByRole("button", { name: "Pay successfully" }).click();
-  await expect(page.getByText("Payment confirmed")).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByText(/Order MR\d{2}-[0-9A-Z]{6} is confirmed/)).toBeVisible();
+  const owner = await adminOrder(page, orderNumber);
+  await expect(owner.getByText(reference, { exact: true })).toBeVisible();
+  owner.once("dialog", (d) => d.accept());
+  await owner.getByRole("button", { name: "Confirm payment received" }).click();
+  await expect(owner.getByRole("button", { name: "Confirm payment received" })).toHaveCount(0, { timeout: 30_000 });
+  await expect(owner.getByText("Processing", { exact: true }).first()).toBeVisible();
 
-  // Purchased items leave the bag.
-  await page.goto("/cart");
-  await expect(page.getByText("Your bag is empty.")).toBeVisible();
+  await page.goto(`/account/orders/${orderNumber}`);
+  await expect(page.getByText("Processing", { exact: true }).first()).toBeVisible();
 });
 
-test("declined card cancels the order and keeps the bag", async ({ page }) => {
-  await signUp(page);
-  await addSizeToBagAndCheckout(page);
-  await fillAddressAndPay(page);
+test("owner rejects a transfer that never arrived: order cancelled, stock back", async ({ page }) => {
+  await signUp(page, "/products/satin-slip-dress");
+  const orderNumber = await placeTransferOrder(page);
+  await sendReference(page, `E2EX${Date.now()}`);
 
-  await page.getByRole("button", { name: "Card declined" }).click();
-  await expect(page.getByText("Your payment didn’t go through.")).toBeVisible({ timeout: 30_000 });
-  await page.getByRole("link", { name: "Return to bag" }).click();
-  await expect(page.getByRole("heading", { name: "Your bag" })).toBeVisible();
-  // Role queries skip routes Next.js keeps hidden for back-navigation.
-  await expect(page.getByRole("link", { name: "Satin slip dress" }).first()).toBeVisible();
+  const owner = await adminOrder(page, orderNumber);
+  await owner.getByText("Payment not received…").click();
+  await owner.getByLabel("Note (optional)").fill("No transfer with that reference");
+  await owner.getByRole("button", { name: "Cancel order" }).click();
+  await expect(owner.getByText("Cancelled", { exact: true }).first()).toBeVisible({ timeout: 30_000 });
 });
 
 test("signed-out shopper is asked to sign in at checkout", async ({ page }) => {
   await page.goto("/products/pleated-mini-skirt");
   await page.getByRole("radio", { name: "M", exact: true }).click();
-  await page.getByRole("radio", { name: "Indigo" }).click();
   await page.getByRole("button", { name: "Add to bag" }).click();
-  await page.getByRole("dialog", { name: "Added to bag" }).getByRole("link", { name: "View bag" }).click();
-  await expect(page.getByRole("link", { name: "Sign in to checkout" })).toBeVisible();
+  await page.getByRole("status", { name: "Added to bag" }).getByRole("link", { name: "View bag" }).click();
+  await expect(page.getByRole("link", { name: /Sign in to checkout/ })).toBeVisible();
 });

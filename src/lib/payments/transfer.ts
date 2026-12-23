@@ -8,8 +8,11 @@ import type { PaymentProvider } from "./types";
 export const transfer: PaymentProvider = {
   name: "transfer",
   async initialize({ callbackUrl }) {
-    // The bank details and receipt form are on our own confirmation page.
-    return { redirectUrl: callbackUrl };
+    // The bank details and receipt form are on our own confirmation page. A
+    // path, not the full address, so it stays on whichever address the
+    // customer is using (live site, preview deploy or local).
+    const url = new URL(callbackUrl);
+    return { redirectUrl: url.pathname + url.search };
   },
   async verify(reference) {
     return { reference, status: "pending", amountKobo: 0, currency: "NGN", raw: null };

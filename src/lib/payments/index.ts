@@ -1,5 +1,4 @@
 import "server-only";
-import { paystack } from "./paystack";
 import { testProvider } from "./test-provider";
 import { transfer } from "./transfer";
 import type { PaymentProvider } from "./types";
@@ -14,8 +13,6 @@ export function getPaymentProvider(): PaymentProvider {
   switch (process.env.PAYMENT_PROVIDER) {
     case "transfer":
       return transfer;
-    case "paystack":
-      return paystack;
     case "test":
       if (!testPaymentsEnabled()) throw new Error("Test payments are disabled in production");
       return testProvider;

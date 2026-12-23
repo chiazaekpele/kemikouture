@@ -15,7 +15,7 @@ const csp = [
   "font-src 'self'",
   "connect-src 'self' https://api.cloudinary.com",
   "frame-ancestors 'none'",
-  "form-action 'self' https://checkout.paystack.com",
+  "form-action 'self'",
   "base-uri 'self'",
   "object-src 'none'",
   ...(isHttpsDeploy ? ["upgrade-insecure-requests"] : []),
