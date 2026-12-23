@@ -54,11 +54,12 @@ type Spec = {
   stock: (i: number) => number; // stock per variant index
   drop?: 1 | 2;
   star?: boolean;
+  photos?: Partial<Record<keyof typeof COLOURS, string>>; // her own photos in /public/placeholders
 };
 
 const specs: Spec[] = [
   // Drop 1: thrift one-offs (one size, one piece) and restocked new items.
-  { label: "Button cardigan", category: "tops", price: 2200, sizes: ["S", "M", "L"], colours: ["Plum", "Black"], stock: () => 3, drop: 1, star: true },
+  { label: "Button cardigan", category: "tops", price: 2200, sizes: ["S", "M", "L"], colours: ["Plum", "Black"], stock: () => 3, drop: 1, star: true, photos: { Plum: "/placeholders/plum-button-cardigan.webp" } },
   { label: "Floral midi dress", category: "dresses", price: 4500, sizes: ["M"], stock: () => 1, drop: 1 },
   { label: "Polka dot tea dress", category: "dresses", price: 5000, sizes: ["L"], stock: () => 0, drop: 1 },
   { label: "Ribbed crop top", category: "tops", price: 3000, sizes: ["S", "M", "L"], colours: ["Pink", "White"], stock: (i) => (i % 2 ? 4 : 1), drop: 1 },
@@ -112,7 +113,7 @@ for (const [n, spec] of specs.entries()) {
     if (def.name === "Colour") {
       for (const [j, v] of option.values.entries()) {
         await db.productImage.create({
-          data: { productId: product.id, cloudinaryPublicId: `sample:${slug}-${v.value}`, alt: `${name} in ${v.value}`, sortOrder: j, optionValueId: v.id },
+          data: { productId: product.id, cloudinaryPublicId: spec.photos?.[v.value as keyof typeof COLOURS] ?? `sample:${slug}-${v.value}`, alt: `${name} in ${v.value}`, sortOrder: j, optionValueId: v.id },
         });
       }
     }
