@@ -15,7 +15,7 @@ export default function WishlistPage() {
     <section className="container-page py-12 sm:py-16">
       <PageHeader title="Wishlist" />
       <div className="mt-10">
-        <Suspense fallback={<Placeholder><div className="h-64 animate-pulse rounded-none bg-wash" /></Placeholder>}>
+        <Suspense fallback={<Placeholder><div className="min-h-svh animate-pulse bg-wash" /></Placeholder>}>
           <Reveal>
             <Saved />
           </Reveal>

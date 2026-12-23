@@ -19,7 +19,7 @@ export async function generateMetadata(props: PageProps<"/shop/[category]">): Pr
 export default function CategoryPage(props: PageProps<"/shop/[category]">) {
   return (
     <section className="container-page py-12 sm:py-16">
-      <Suspense fallback={<div className="h-28" />}>
+      <Suspense fallback={<div className="min-h-svh" />}>
         <CategoryView {...props} />
       </Suspense>
     </section>

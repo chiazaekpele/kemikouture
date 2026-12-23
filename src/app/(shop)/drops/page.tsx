@@ -10,7 +10,7 @@ export default function DropsPage() {
   return (
     <section className="container-page py-12 sm:py-16">
       <PageHeader title="Past drops" intro="Every drop, newest first. Thrift pieces are one of a kind, so some will be sold out." />
-      <Suspense fallback={<div className="h-40" />}>
+      <Suspense fallback={<div className="min-h-[60svh]" />}>
         <DropList />
       </Suspense>
     </section>

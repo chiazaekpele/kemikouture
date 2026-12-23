@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PageHeader } from "@/components/layout/page-header";
 import { ProductGrid } from "@/components/product/product-card";
+import { ListingSkeleton } from "@/components/shop/product-listing";
 import { getDropIssue } from "@/lib/catalogue/queries";
 import { dropLabel, dropTime } from "@/lib/drops/format";
 
@@ -20,7 +21,7 @@ export async function generateMetadata(props: PageProps<"/drops/[number]">): Pro
 export default function DropPage(props: PageProps<"/drops/[number]">) {
   return (
     <section className="container-page py-12 sm:py-16">
-      <Suspense fallback={<div className="h-64" />}>
+      <Suspense fallback={<div className="min-h-svh"><div className="h-28 border-b-2 border-ink" /><div className="mt-12"><ListingSkeleton /></div></div>}>
         <DropView params={props.params} />
       </Suspense>
     </section>
