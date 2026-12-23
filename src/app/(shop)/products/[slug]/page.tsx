@@ -94,6 +94,7 @@ async function ProductView({ params }: Pick<PageProps<"/products/[slug]">, "para
                 <span className="text-muted"> (quote it when you message us)</span>
               </p>
             )}
+            {product.isOneOff && <p className="mt-2 text-sm font-semibold text-pink-ink">One of a kind: once it’s gone, it’s gone.</p>}
 
             <div className="mt-6">
               <Suspense fallback={<div className="h-64 animate-pulse rounded-none bg-wash" />}>

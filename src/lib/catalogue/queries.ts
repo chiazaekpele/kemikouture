@@ -22,6 +22,7 @@ export type ProductCard = {
   optionValues: Record<string, string[]>; // option name (lower-case) → values
   publishedAt: string | null;
   isFeatured: boolean;
+  isOneOff: boolean;
   drop: { number: number; code: number } | null; // shown as 04-12
 };
 
@@ -82,6 +83,7 @@ async function loadActiveProducts(): Promise<ProductCard[]> {
         availability: productAvailability(p.variants),
         categorySlugs: p.categories.map((c) => c.category.slug),
         isFeatured: p.isFeatured,
+        isOneOff: p.isOneOff,
         drop: p.drop && p.dropCode ? { number: p.drop.number, code: p.dropCode } : null,
         optionValues: Object.fromEntries(
           Object.entries(optionValues).map(([k, set]) => [k, [...set]]),

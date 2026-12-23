@@ -50,6 +50,7 @@ type Details = {
   seoTitle: string | null;
   seoDescription: string | null;
   isFeatured: boolean;
+  isOneOff: boolean;
   categoryIds: string[];
   dropId: string | null;
 };
@@ -143,6 +144,13 @@ export function ProductDetailsForm({
       <label className="block">
         <span className="label mb-2 block text-ink-soft">Care instructions</span>
         <textarea name="care" rows={2} defaultValue={product?.care ?? ""} placeholder="e.g. Hand wash cold, do not tumble dry" className="input text-sm" />
+      </label>
+      <label className="flex items-start gap-2 text-sm lg:col-span-2">
+        <input type="checkbox" name="isOneOff" defaultChecked={product?.isOneOff} className="mt-0.5 size-4 accent-ink" />
+        <span>
+          One of a kind (thrift piece)
+          <span className="block text-xs text-muted">Customers see “One of a kind”, and it never shows as running low.</span>
+        </span>
       </label>
       <label className="flex items-center gap-2 text-sm lg:col-span-2">
         <input type="checkbox" name="isFeatured" defaultChecked={product?.isFeatured} className="size-4 accent-ink" /> Star piece: the big cover photo of its drop on the home page

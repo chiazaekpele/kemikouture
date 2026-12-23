@@ -56,6 +56,9 @@ model Product {
   basePrice      Int
   compareAtPrice Int?
   isFeatured     Boolean           @default(false)
+  // A thrift piece: there's only ever one. Customers see "One of a kind" and
+  // its sizes never count as running low (their alert level is kept at 0).
+  isOneOff       Boolean           @default(false)
   seoTitle       String?
   seoDescription String?
   publishedAt    DateTime?

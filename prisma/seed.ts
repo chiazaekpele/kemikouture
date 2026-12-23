@@ -54,19 +54,20 @@ type Spec = {
   stock: (i: number) => number; // stock per variant index
   drop?: 1 | 2;
   star?: boolean;
+  oneOff?: boolean; // thrift piece: only one
   photos?: Partial<Record<keyof typeof COLOURS, string>>; // her own photos in /public/placeholders
 };
 
 const specs: Spec[] = [
   // Drop 1: thrift one-offs (one size, one piece) and restocked new items.
   { label: "Button cardigan", category: "tops", price: 2200, sizes: ["S", "M", "L"], colours: ["Plum", "Black"], stock: () => 3, drop: 1, star: true, photos: { Plum: "/placeholders/plum-button-cardigan.webp" } },
-  { label: "Floral midi dress", category: "dresses", price: 4500, sizes: ["M"], stock: () => 1, drop: 1 },
-  { label: "Polka dot tea dress", category: "dresses", price: 5000, sizes: ["L"], stock: () => 0, drop: 1 },
+  { label: "Floral midi dress", oneOff: true, category: "dresses", price: 4500, sizes: ["M"], stock: () => 1, drop: 1 },
+  { label: "Polka dot tea dress", oneOff: true, category: "dresses", price: 5000, sizes: ["L"], stock: () => 0, drop: 1 },
   { label: "Ribbed crop top", category: "tops", price: 3000, sizes: ["S", "M", "L"], colours: ["Pink", "White"], stock: (i) => (i % 2 ? 4 : 1), drop: 1 },
   { label: "Pleated mini skirt", category: "skirts", price: 3500, sizes: ["S", "M"], colours: ["Black"], stock: () => 2, drop: 1 },
-  { label: "Lace cami top", category: "tops", price: 1800, sizes: ["S"], stock: () => 1, drop: 1 },
+  { label: "Lace cami top", oneOff: true, category: "tops", price: 1800, sizes: ["S"], stock: () => 1, drop: 1 },
   { label: "Satin slip dress", category: "dresses", price: 6500, sizes: ["S", "M", "L", "XL"], colours: ["Pink"], stock: () => 5, drop: 1 },
-  { label: "Denim midi skirt", category: "skirts", price: 2500, sizes: ["M"], stock: () => 1, drop: 1 },
+  { label: "Denim midi skirt", oneOff: true, category: "skirts", price: 2500, sizes: ["M"], stock: () => 1, drop: 1 },
   // Drop 2 is announced but not released, so its pieces stay drafts.
   { label: "Wrap dress", category: "dresses", price: 7000, sizes: ["M", "L"], colours: ["White"], stock: () => 3, drop: 2 },
 ];
@@ -85,6 +86,7 @@ for (const [n, spec] of specs.entries()) {
       description: "",
       status: spec.drop === 2 ? "DRAFT" : "ACTIVE",
       isFeatured: Boolean(spec.star),
+      isOneOff: Boolean(spec.oneOff),
       ...(spec.drop ? { dropId: dropIds[spec.drop], dropCode: ++dropCodes[spec.drop] } : {}),
       basePrice: spec.price * 100,
       publishedAt: new Date(Date.now() - n * 86_400_000),
@@ -132,7 +134,7 @@ for (const [n, spec] of specs.entries()) {
         sku: `SAMPLE-${n + 1}-${i + 1}`,
         price: spec.price * 100,
         stockOnHand: stock,
-        lowStockThreshold: 2,
+        lowStockThreshold: spec.oneOff ? 0 : 2,
         optionValues: { create: combo.map((optionValueId) => ({ optionValueId })) },
       },
     });

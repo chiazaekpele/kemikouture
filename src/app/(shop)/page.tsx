@@ -145,7 +145,8 @@ function PriceSticker({ piece }: { piece: Piece }) {
       <span>
         {piece.hasPriceRange && <span className="block text-[0.625rem] font-bold uppercase">From</span>}
         <span className="figures block text-xl font-black sm:text-2xl">{formatNaira(piece.price)}</span>
-        {piece.availability === "low_stock" && <span className="mt-1 block text-[0.625rem] font-bold uppercase">Few left</span>}
+        {piece.isOneOff && piece.availability !== "sold_out" && <span className="mt-1 block text-[0.625rem] font-bold uppercase">One of a kind</span>}
+        {!piece.isOneOff && piece.availability === "low_stock" && <span className="mt-1 block text-[0.625rem] font-bold uppercase">Few left</span>}
         {piece.availability === "sold_out" && <span className="mt-1 block text-[0.625rem] font-bold uppercase">Sold out</span>}
       </span>
     </p>

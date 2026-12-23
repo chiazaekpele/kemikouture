@@ -15,6 +15,8 @@ import { compareSizes, readChoices, type Choice } from "./option-presets";
 export type ActionState = { ok?: boolean; error?: string; fieldErrors?: Record<string, string> };
 
 const id = z.string().min(1).max(64);
+/** Restocked items warn when this many or fewer are left. */
+const DEFAULT_LOW_STOCK = 2;
 const naira = (label: string) =>
   z.coerce.number({ error: `${label} must be a number` }).min(0, `${label} can’t be negative`).max(100_000_000).transform((n) => Math.round(n * 100));
 const optNaira = z
@@ -72,6 +74,7 @@ const detailsSchema = z.object({
   seoTitle: text(70),
   seoDescription: text(160),
   isFeatured: z.literal("on").optional(),
+  isOneOff: z.literal("on").optional(),
   dropId: z.string().max(64).optional().transform((v) => v || null),
 });
 
@@ -105,6 +108,7 @@ export async function createProduct(_prev: ActionState, formData: FormData): Pro
       seoTitle: d.seoTitle,
       seoDescription: d.seoDescription,
       isFeatured: Boolean(d.isFeatured),
+      isOneOff: Boolean(d.isOneOff),
       ...(await dropPlacement(d.dropId)),
       status: "DRAFT",
       categories: { create: categoryIds(formData).map((categoryId) => ({ categoryId })) },
@@ -127,7 +131,7 @@ export async function updateProduct(_prev: ActionState, formData: FormData): Pro
   const parsed = detailsSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { error: "Please check the highlighted fields.", fieldErrors: fieldErrors(parsed.error) };
   const d = parsed.data;
-  const before = await db.product.findUniqueOrThrow({ where: { id: productId }, select: { slug: true, basePrice: true, compareAtPrice: true, dropId: true, dropCode: true } });
+  const before = await db.product.findUniqueOrThrow({ where: { id: productId }, select: { slug: true, basePrice: true, compareAtPrice: true, dropId: true, dropCode: true, isOneOff: true } });
   const placement = await dropPlacement(d.dropId, before);
   const slug = await uniqueSlug(slugify(d.slug || d.name), productId);
   const cats = categoryIds(formData);
@@ -145,9 +149,14 @@ export async function updateProduct(_prev: ActionState, formData: FormData): Pro
         seoTitle: d.seoTitle,
         seoDescription: d.seoDescription,
         isFeatured: Boolean(d.isFeatured),
+        isOneOff: Boolean(d.isOneOff),
         ...placement,
       },
     });
+    // Switching One of a kind on stops its sizes counting as running low; switching it off restores the usual alert level.
+    if (Boolean(d.isOneOff) !== before.isOneOff) {
+      await tx.variant.updateMany({ where: { productId }, data: { lowStockThreshold: d.isOneOff ? 0 : DEFAULT_LOW_STOCK } });
+    }
     // Sizes still on the old product price follow the new one; sizes given
     // their own price keep it.
     if (d.basePrice !== before.basePrice) {
@@ -366,6 +375,7 @@ async function syncVariants(pid: string): Promise<number | null> {
         sku,
         price: product.basePrice,
         compareAtPrice: product.compareAtPrice,
+        lowStockThreshold: product.isOneOff ? 0 : DEFAULT_LOW_STOCK,
         optionValues: { create: combo.map((v) => ({ optionValueId: v.id })) },
       },
     });

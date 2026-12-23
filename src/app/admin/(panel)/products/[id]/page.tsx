@@ -121,6 +121,7 @@ async function Editor({ params }: Pick<PageProps<"/admin/products/[id]">, "param
             seoTitle: product.seoTitle,
             seoDescription: product.seoDescription,
             isFeatured: product.isFeatured,
+            isOneOff: product.isOneOff,
             categoryIds: product.categories.map((c) => c.categoryId),
             dropId: product.dropId,
           }}

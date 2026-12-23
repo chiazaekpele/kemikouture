@@ -47,6 +47,7 @@ export async function getProductBySlug(slug: string) {
     care: product.care,
     seoTitle: product.seoTitle,
     seoDescription: product.seoDescription,
+    isOneOff: product.isOneOff,
     drop: product.drop,
     dropCode: product.dropCode,
     categories: product.categories.map((c) => c.category),

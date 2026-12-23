@@ -60,7 +60,11 @@ export function ProductCard({
             from={product.hasPriceRange}
             className={`block font-bold ${large ? "text-lg" : "text-[0.9375rem]"}`}
           />
-          {product.availability === "low_stock" && <AvailabilityBadge value="low_stock" />}
+          {product.isOneOff && !soldOut ? (
+            <span className="text-xs font-semibold text-pink-ink">One of a kind</span>
+          ) : (
+            product.availability === "low_stock" && <AvailabilityBadge value="low_stock" />
+          )}
         </div>
       </Link>
     </article>
