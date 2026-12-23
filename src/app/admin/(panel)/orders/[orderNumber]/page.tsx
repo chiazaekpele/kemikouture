@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { NoteForm, RefundForm, ResolveAttentionButton, StatusActions, TrackingForm } from "@/components/admin/order-actions";
+import { NoteForm, RefundForm, ResolveAttentionButton, StatusActions, TrackingForm, TransferDecision } from "@/components/admin/order-actions";
 import { Badge, Card } from "@/components/admin/ui";
 import { requireOwner } from "@/lib/auth/session";
 import { db } from "@/lib/db";
@@ -128,11 +128,35 @@ async function OrderDetail({ params }: Pick<PageProps<"/admin/orders/[orderNumbe
               {order.payments.map((p) => (
                 <li key={p.id}>
                   <Badge value={p.status === "PAID" ? "DELIVERED" : "PENDING_PAYMENT"} label={p.status} />{" "}
-                  {formatNaira(p.amount)} via {p.provider}{p.channel ? ` (${p.channel})` : ""}
-                  <span className="block font-mono text-xs text-muted">{p.reference}</span>
+                  {formatNaira(p.amount)} {p.provider === "transfer" ? "by bank transfer" : `via ${p.provider}`}
+                  {p.provider === "transfer" ? (
+                    p.submittedAt ? (
+                      <span className="mt-2 block space-y-1">
+                        <span className="block">Their reference: <strong className="font-mono">{p.payerReference}</strong></span>
+                        <span className="block text-xs text-muted">Sent {dateFmt.format(p.submittedAt)}</span>
+                        {p.receiptImageId && process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME && (
+                          <a
+                            href={`https://res.cloudinary.com/${process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME}/image/upload/${p.receiptImageId}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="block font-bold underline underline-offset-4"
+                          >
+                            Open receipt screenshot
+                          </a>
+                        )}
+                      </span>
+                    ) : (
+                      <span className="mt-1 block text-xs text-muted">Waiting for the customer to pay and send their reference.</span>
+                    )
+                  ) : (
+                    <span className="block font-mono text-xs text-muted">{p.reference}</span>
+                  )}
                 </li>
               ))}
             </ul>
+            {order.status === "PENDING_PAYMENT" && order.payments[0]?.provider === "transfer" && (
+              <TransferDecision orderNumber={order.orderNumber} total={formatNaira(order.total)} />
+            )}
           </Card>
 
           {order.refunds.length > 0 && (
@@ -149,7 +173,7 @@ async function OrderDetail({ params }: Pick<PageProps<"/admin/orders/[orderNumbe
           )}
 
           {order.paidAt && order.total - refunded > 0 && (
-            <Card title="Issue a refund">
+            <Card title="Record a refund">
               <RefundForm orderNumber={order.orderNumber} remainingKobo={order.total - refunded} />
             </Card>
           )}

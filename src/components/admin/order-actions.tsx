@@ -2,7 +2,7 @@
 
 import { useActionState, useTransition } from "react";
 import type { OrderStatus } from "@/generated/prisma/enums";
-import { changeStatus, refundOrder, resolveAttention, saveNote, saveTracking, type ActionState } from "@/lib/admin/order-actions";
+import { changeStatus, confirmTransferPayment, refundOrder, rejectTransferPayment, resolveAttention, saveNote, saveTracking, type ActionState } from "@/lib/admin/order-actions";
 import { STATUS_LABEL } from "@/lib/orders/status";
 import { Field } from "./ui";
 
@@ -101,7 +101,7 @@ export function RefundForm({ orderNumber, remainingKobo }: { orderNumber: string
       action={action}
       onSubmit={(e) => {
         const amount = new FormData(e.currentTarget).get("amount");
-        if (!confirm(`Refund ₦${amount} to the customer? This sends money back through the payment provider.`)) e.preventDefault();
+        if (!confirm(`Record a refund of ₦${amount}? Send the money back to the customer from your bank app.`)) e.preventDefault();
       }}
       className="space-y-3"
     >
@@ -112,10 +112,38 @@ export function RefundForm({ orderNumber, remainingKobo }: { orderNumber: string
         <input type="checkbox" name="restock" className="size-4 accent-ink" /> Items have come back, so return them to stock
       </label>
       <div className="flex items-center gap-3">
-        <button className="btn border border-danger text-danger hover:bg-danger hover:text-paper px-4 py-2" disabled={pending}>Issue refund</button>
+        <button className="btn border border-danger text-danger hover:bg-danger hover:text-paper px-4 py-2" disabled={pending}>Record refund</button>
         {state.error && <p role="alert" className="text-sm text-danger">{state.error}</p>}
-        {state.ok && <p role="status" className="text-sm text-success">Refund issued.</p>}
+        {state.ok && <p role="status" className="text-sm text-success">Refund recorded.</p>}
       </div>
     </form>
+  );
+}
+
+/** Bank transfer: the owner checks her bank app, then confirms the money arrived or cancels the order. */
+export function TransferDecision({ orderNumber, total }: { orderNumber: string; total: string }) {
+  const [confirmState, confirmAction, confirming] = useActionState(confirmTransferPayment, {});
+  const [rejectState, rejectAction, rejecting] = useActionState(rejectTransferPayment, {});
+  return (
+    <div className="space-y-4 border-t border-rule pt-4">
+      <form
+        action={confirmAction}
+        onSubmit={(e) => !confirm(`Confirm that ${total} has arrived in your account? The customer is emailed that their order is confirmed.`) && e.preventDefault()}
+      >
+        <input type="hidden" name="orderNumber" value={orderNumber} />
+        <button className="btn-pink w-full" disabled={confirming || rejecting}>Confirm payment received</button>
+      </form>
+      {confirmState.error && <p role="alert" className="text-sm text-danger">{confirmState.error}</p>}
+      <details>
+        <summary className="cursor-pointer text-sm text-danger">Payment not received…</summary>
+        <form action={rejectAction} className="mt-3 space-y-3">
+          <input type="hidden" name="orderNumber" value={orderNumber} />
+          <Field label="Note (optional)" name="note" placeholder="e.g. No transfer with that reference" />
+          <p className="text-xs text-muted">Cancels the order and puts its pieces back on sale.</p>
+          <button className="btn border border-danger text-danger hover:bg-danger hover:text-paper" disabled={confirming || rejecting}>Cancel order</button>
+          {rejectState.error && <p role="alert" className="text-sm text-danger">{rejectState.error}</p>}
+        </form>
+      </details>
+    </div>
   );
 }

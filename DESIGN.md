@@ -4,17 +4,17 @@ The shop is set like a glossy fashion magazine. Every drop is a new issue, and h
 
 ## Colour
 
-Her brand colours are pink, white and black. The shop is mostly white paper and black ink, with her pink printed as solid slabs.
+Her brand colours are pink, white and black. The shop is printed on bubblegum baby-pink paper with black ink, and her hot pink is printed as solid slabs.
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `paper` | `#ffffff` | Page background |
+| `paper` | `#ffd6eb` | Page background: bubblegum baby pink (her request, 23 Dec 2026) |
 | `ink` / `body` | `#0a0a0a` | Type, 2px rules, primary buttons, footer, next-drop band |
 | `pink` | `#ff66c4` | Logo pink: cover-line slabs, the add/shop button, banner, count badge, selection. Always with black text on it |
 | `pink-ink` | `#b0157a` | Pink that's readable as text on white (sale prices, "few left") |
 | `butter` → `lilac` | `#fff5af` → `#ffabf7` | The logo ring's gradient. Used only on the round price sticker |
-| `wash` | `#fff0f8` | Photo placeholders |
-| `rule` | `#e4dde1` | Hairlines. Strong rules use `ink` |
+| `wash` | `#ffe8f3` | Lighter pink panels and photo placeholders |
+| `rule` | `#f0b4d4` | Pink hairlines. Strong rules use `ink` |
 | `muted` | `#5d5660` | Secondary text |
 
 No other colours, no greys standing in for tints, and no gradients outside the sticker.

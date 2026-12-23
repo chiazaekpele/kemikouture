@@ -6,7 +6,6 @@ import { SignOutButton } from "@/components/auth/sign-out-button";
 import { Placeholder, Reveal } from "@/components/motion";
 import { listAddresses, listOrders, listSavedProductIds } from "@/lib/account/queries";
 import { requireCustomer } from "@/lib/auth/session";
-import { db } from "@/lib/db";
 import { reconcilePendingOrders } from "@/lib/orders/service";
 
 export const metadata: Metadata = { title: "Your account", robots: { index: false } };

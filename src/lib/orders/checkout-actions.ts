@@ -85,7 +85,7 @@ export async function placeOrder(_prev: CheckoutState, formData: FormData): Prom
       return { error: err.message, fieldErrors: { deliveryZoneId: err.message } };
     }
     console.error("checkout failed", err);
-    return { error: "We couldn’t start your payment. Please try again." };
+    return { error: "We couldn’t place your order. Please try again." };
   }
   redirect(redirectUrl);
 }

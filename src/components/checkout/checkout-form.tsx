@@ -163,10 +163,10 @@ export function CheckoutForm({
         </dl>
         {state.error && <p role="alert" className="mt-6 text-sm text-danger">{state.error}</p>}
         <button type="submit" className="btn-primary mt-8 w-full" disabled={pending || !zone}>
-          {pending ? "Starting payment…" : "Pay securely"}
+          {pending ? "Placing order…" : "Place order"}
         </button>
         <p className="mt-4 text-xs leading-relaxed text-muted">
-          You’ll pay on our payment partner’s secure page. Your items are held for 30 minutes while you pay.
+          Next you’ll see our bank details. Pay by transfer, then send us your receipt. Your items are held for 60 minutes while you pay.
         </p>
       </aside>
     </form>

@@ -18,6 +18,8 @@ import { generateOrderNumber, paymentReference } from "./order-number";
 // amount-matching payment marks an order PAID; every transition is idempotent.
 
 export const RESERVATION_MINUTES = 30;
+/** Bank transfers take longer than a card: the customer has an hour to pay and send the reference. */
+export const TRANSFER_PAY_MINUTES = 60;
 
 export class CheckoutError extends Error {
   constructor(
@@ -79,11 +81,14 @@ export async function startCheckout(input: {
   address: ShippingAddress;
   deliveryZoneId: string;
 }) {
-  // A customer's earlier unpaid attempts would otherwise hold stock for 30 minutes.
+  // A customer's earlier unpaid attempts would otherwise keep holding stock.
+  // A transfer they've already sent proof for is waiting on the owner, so it stays.
   const stale = await db.order.findMany({
-    where: { customerId: input.customerId, status: "PENDING_PAYMENT" },
+    where: { customerId: input.customerId, status: "PENDING_PAYMENT", payments: { none: { submittedAt: { not: null } } } },
     select: { id: true },
   });
+  const provider = getPaymentProvider();
+  const holdMinutes = provider.name === "transfer" ? TRANSFER_PAY_MINUTES : RESERVATION_MINUTES;
   for (const o of stale) await reconcileOrder(o.id, { cancelIfUnpaid: true });
 
   const cart = await db.cart.findFirst({
@@ -164,10 +169,10 @@ export async function startCheckout(input: {
           shippingAddress: input.address,
           deliveryZoneId: zone.id,
           deliveryZoneSnapshot: { name: zone.name, fee: zone.fee, etaText: zone.etaText, isPickup: zone.isPickup },
-          reservationExpiresAt: new Date(Date.now() + RESERVATION_MINUTES * 60_000),
+          reservationExpiresAt: new Date(Date.now() + holdMinutes * 60_000),
           items: { create: lines },
-          payments: { create: { provider: getPaymentProvider().name, reference, amount: total } },
-          events: { create: { type: "created", toStatus: "PENDING_PAYMENT", note: `Stock reserved for ${RESERVATION_MINUTES} minutes` } },
+          payments: { create: { provider: provider.name, reference, amount: total } },
+          events: { create: { type: "created", toStatus: "PENDING_PAYMENT", note: `Stock reserved for ${holdMinutes} minutes` } },
         },
         include: { payments: true },
       });
@@ -177,7 +182,7 @@ export async function startCheckout(input: {
 
   const payment = order.payments[0];
   try {
-    const { redirectUrl } = await getPaymentProvider().initialize({
+    const { redirectUrl } = await provider.initialize({
       reference: payment.reference,
       amountKobo: order.total,
       email: input.email,

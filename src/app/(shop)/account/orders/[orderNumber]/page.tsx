@@ -45,10 +45,19 @@ async function OrderDetail({ params }: Pick<PageProps<"/account/orders/[orderNum
       </div>
 
       {order.status === "PENDING_PAYMENT" ? (
-        <p className="bg-wash p-4 text-sm rounded-none">
-          We’re still confirming payment for this order.{" "}
-          <Link href="/account/orders" className="underline underline-offset-4">Refresh</Link> in a moment.
-        </p>
+        order.payments[0]?.provider === "transfer" ? (
+          <div className="bg-wash p-4 text-sm">
+            <p>{order.payments[0].submittedAt ? "We’re checking your bank transfer. You’ll get an email once it’s confirmed." : "This order is waiting for your bank transfer."}</p>
+            <Link href={`/checkout/confirmation/${order.payments[0].reference}`} className="btn-pink mt-4">
+              {order.payments[0].submittedAt ? "Message us on WhatsApp" : "Finish paying"}
+            </Link>
+          </div>
+        ) : (
+          <p className="bg-wash p-4 text-sm">
+            We’re still confirming payment for this order.{" "}
+            <Link href="/account/orders" className="underline underline-offset-4">Refresh</Link> in a moment.
+          </p>
+        )
       ) : (
         <section aria-labelledby="tracking">
           <h3 id="tracking" className="sr-only">Tracking</h3>

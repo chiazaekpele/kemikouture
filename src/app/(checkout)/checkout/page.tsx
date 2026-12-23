@@ -9,6 +9,7 @@ import { requireCustomer } from "@/lib/auth/session";
 import { getCartSummary } from "@/lib/cart/cart";
 import { db } from "@/lib/db";
 import { formatNaira } from "@/lib/money";
+import { bankDetails, getSiteSettings } from "@/lib/settings";
 
 export const metadata: Metadata = { title: "Checkout", robots: { index: false } };
 
@@ -27,6 +28,15 @@ async function Checkout() {
   const { user, customer } = await requireCustomer("/checkout");
   const cart = await getCartSummary();
   if (cart.lines.length === 0 || !cart.canCheckout) redirect("/cart");
+
+  if (!bankDetails(await getSiteSettings())) {
+    return (
+      <div className="mt-10 max-w-xl">
+        <p className="text-lg">Checkout opens very soon. Your bag is saved, so come back in a little while, or message us to order now.</p>
+        <Link href="/contact" className="btn-primary mt-8">Contact us</Link>
+      </div>
+    );
+  }
 
   const [addresses, zones] = await Promise.all([
     db.address.findMany({

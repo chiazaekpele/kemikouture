@@ -1,6 +1,7 @@
 import "server-only";
 import { paystack } from "./paystack";
 import { testProvider } from "./test-provider";
+import { transfer } from "./transfer";
 import type { PaymentProvider } from "./types";
 
 // The simulated payment page works only in local development. Any built
@@ -11,6 +12,8 @@ export function testPaymentsEnabled() {
 
 export function getPaymentProvider(): PaymentProvider {
   switch (process.env.PAYMENT_PROVIDER) {
+    case "transfer":
+      return transfer;
     case "paystack":
       return paystack;
     case "test":

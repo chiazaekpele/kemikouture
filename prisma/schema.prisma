@@ -371,6 +371,11 @@ model Payment {
   status          PaymentStatus @default(PENDING)
   channel         String?
   providerPayload Json?
+  // Bank transfer: what the customer sends after paying. The owner checks it
+  // against her bank app and confirms or rejects the order in the admin.
+  payerReference  String?
+  receiptImageId  String?
+  submittedAt     DateTime?
   verifiedAt      DateTime?
   refunds         Refund[]
   createdAt       DateTime      @default(now())

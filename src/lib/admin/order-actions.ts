@@ -7,6 +7,7 @@ import { requireOwner } from "@/lib/auth/session";
 import { db } from "@/lib/db";
 import { issueRefund, RefundError } from "@/lib/orders/refunds";
 import { addOrderNote, TransitionError, transitionOrder, updateTracking } from "@/lib/orders/transitions";
+import { confirmTransfer, rejectTransfer, TransferError } from "@/lib/orders/transfer";
 
 export type ActionState = { ok?: boolean; error?: string };
 
@@ -113,4 +114,36 @@ export async function refundOrder(_prev: ActionState, formData: FormData): Promi
     if (err instanceof RefundError) return { error: err.message };
     throw err;
   }
+}
+
+export async function confirmTransferPayment(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  const { user } = await requireOwner();
+  const orderNumber = z.string().min(1).max(40).parse(formData.get("orderNumber"));
+  try {
+    const outcome = await confirmTransfer(orderNumber, user.id);
+    if (outcome === "amount_mismatch") return { error: "The order total doesn’t match. Check the order before confirming." };
+  } catch (err) {
+    if (err instanceof TransferError) return { error: err.message };
+    throw err;
+  }
+  revalidatePath(`/admin/orders/${orderNumber}`);
+  revalidatePath("/admin/orders");
+  revalidatePath("/admin");
+  return { ok: true };
+}
+
+export async function rejectTransferPayment(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  const { user } = await requireOwner();
+  const parsed = z.object({ orderNumber: z.string().min(1).max(40), note: opt(300) }).safeParse(Object.fromEntries(formData));
+  if (!parsed.success) return { error: parsed.error.issues[0].message };
+  try {
+    await rejectTransfer(parsed.data.orderNumber, user.id, parsed.data.note ?? "");
+  } catch (err) {
+    if (err instanceof TransferError) return { error: err.message };
+    throw err;
+  }
+  revalidatePath(`/admin/orders/${parsed.data.orderNumber}`);
+  revalidatePath("/admin/orders");
+  revalidatePath("/admin");
+  return { ok: true };
 }

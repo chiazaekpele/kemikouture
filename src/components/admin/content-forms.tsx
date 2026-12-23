@@ -22,7 +22,13 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
         <legend className="label mb-3 text-ink-soft sm:col-span-3">Contact details (shown on the Contact page)</legend>
         <Field label="Email" name="contactEmail" type="email" defaultValue={settings.contactEmail} />
         <Field label="Phone" name="phone" type="tel" defaultValue={settings.phone} />
-        <Field label="WhatsApp number" name="whatsapp" defaultValue={settings.whatsapp} hint="Digits with country code, e.g. 2348012345678" />
+        <Field label="WhatsApp number" name="whatsapp" defaultValue={settings.whatsapp} hint="Digits with country code, e.g. 2348012345678. Customers send their payment receipts here." />
+      </fieldset>
+      <fieldset className="grid gap-4 sm:grid-cols-3">
+        <legend className="label mb-3 text-ink-soft sm:col-span-3">Bank account for payments (shown at checkout; customers can’t check out until all three are filled in)</legend>
+        <Field label="Bank" name="bankName" defaultValue={settings.bankName} placeholder="e.g. Moniepoint" />
+        <Field label="Account number" name="accountNumber" inputMode="numeric" defaultValue={settings.accountNumber} hint="10 digits" />
+        <Field label="Account name" name="accountName" defaultValue={settings.accountName} />
       </fieldset>
       <fieldset className="grid gap-4 sm:grid-cols-3">
         <legend className="label mb-3 text-ink-soft sm:col-span-3">Social links (footer and Contact page)</legend>

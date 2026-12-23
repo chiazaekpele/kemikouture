@@ -2,18 +2,19 @@
 
 /*
  * Kemikouture tokens. Brand colours from the discovery form (23 Dec 2026):
- * pink, white, black. The shop is set like a glossy fashion magazine: white
- * paper, black ink, her logo's hot pink as printed slabs. Butter and lilac come
+ * pink, white, black. The shop is set like a glossy fashion magazine printed
+ * on bubblegum baby-pink paper (her request), black ink, her logo's hot pink
+ * as printed slabs. Butter and lilac come
  * from the logo's ring and appear only on the round price sticker.
  */
 :root {
-  --paper: #ffffff; /* page */
-  --wash: #fff0f8; /* faint pink panels */
+  --paper: #ffd6eb; /* page: bubblegum baby pink */
+  --wash: #ffe8f3; /* lighter pink panels and photo placeholders */
   --pink: #ff66c4; /* logo pink: slabs, add-to-bag, highlights (black text on it) */
   --pink-ink: #b0157a; /* pink that reads as text on white */
   --butter: #fff5af;
   --lilac: #ffabf7;
-  --rule: #e4dde1; /* hairlines; strong rules use ink */
+  --rule: #f0b4d4; /* pink hairlines; strong rules use ink */
   --muted: #5d5660; /* secondary text */
   --ink: #0a0a0a; /* type, rules, buttons */
   --ink-soft: #2b2b2b;

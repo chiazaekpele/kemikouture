@@ -28,6 +28,7 @@ export async function getOrder(customerId: string, orderNumber: string) {
     include: {
       items: true,
       events: { orderBy: { createdAt: "asc" } },
+      payments: { orderBy: { createdAt: "desc" }, take: 1, select: { reference: true, provider: true, submittedAt: true } },
     },
   });
   // Abandoned payment attempts are hidden; everything else is shown.
