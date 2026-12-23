@@ -53,7 +53,7 @@ export function ProductCard({
           )}
         </div>
         <div className="mt-2.5 space-y-0.5">
-          <h3 className={large ? "title-card" : "text-[0.9375rem] font-semibold leading-snug group-hover:underline"}>{product.name}</h3>
+          <h3 title={product.name} className={`line-clamp-2 ${large ? "title-card" : "text-[0.9375rem] font-semibold leading-snug group-hover:underline"}`}>{product.name}</h3>
           <Price
             amount={product.price}
             compareAt={product.compareAtPrice}

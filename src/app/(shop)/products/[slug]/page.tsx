@@ -84,7 +84,8 @@ async function ProductView({ params }: Pick<PageProps<"/products/[slug]">, "para
             <nav aria-label="Breadcrumb" className="hidden text-sm text-muted lg:block">
               <Breadcrumb category={category} />
             </nav>
-            <h1 className="title-page mt-2">{product.name}</h1>
+            {/* A long name steps down a size so the price and Add to bag stay on the first screen. */}
+            <h1 className={`mt-2 ${product.name.length > 40 ? "title-section" : "title-page"}`}>{product.name}</h1>
             {product.drop && product.dropCode && (
               <p className="figures mt-3 text-sm">
                 <Link href={`/drops/${product.drop.number}`} className="font-bold underline decoration-pink decoration-2 underline-offset-4">

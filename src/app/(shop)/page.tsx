@@ -77,9 +77,9 @@ export default async function HomePage() {
 function IssueStrip({ drop, count }: { drop: DropSummary | null; count: number }) {
   return (
     <p className="issue-strip mt-2">
-      <span>{drop ? `${dropLabel(drop.number)}${drop.title ? ` · ${drop.title}` : ""}` : "New in"}</span>
-      {drop?.releasedAt && <span className="hidden sm:inline">Out {dropTime(drop.releasedAt)}</span>}
-      {count > 0 && <span className="figures">{count} {count === 1 ? "piece" : "pieces"}</span>}
+      <span className="min-w-0 truncate">{drop ? `${dropLabel(drop.number)}${drop.title ? ` · ${drop.title}` : ""}` : "New in"}</span>
+      {drop?.releasedAt && <span className="hidden shrink-0 sm:inline">Out {dropTime(drop.releasedAt)}</span>}
+      {count > 0 && <span className="figures shrink-0">{count} {count === 1 ? "piece" : "pieces"}</span>}
     </p>
   );
 }
@@ -153,15 +153,18 @@ function PriceSticker({ piece }: { piece: Piece }) {
   );
 }
 
+/** Contents lists this many pieces; a bigger drop links to its full page. */
+const CONTENTS_SHOWN = 8;
+
 /** The drop's contents page: beside the cover on desktop, under it on phones. Every piece with its code and price. */
 function Contents({ pieces, drop }: { pieces: Piece[]; drop: DropSummary | null }) {
   return (
     <nav aria-label="In this drop" className="flex min-h-0 flex-1 flex-col">
       <h2 className="title-section border-b-2 border-ink pb-3">Contents</h2>
       <ol className="min-h-0 flex-1 divide-y divide-ink/15 overflow-y-auto">
-        {pieces.map((p) => (
+        {pieces.slice(0, CONTENTS_SHOWN).map((p) => (
           <li key={p.id}>
-            <Link href={`/products/${p.slug}`} className="group grid grid-cols-[3rem_minmax(0,1fr)_auto] items-baseline gap-3 py-3">
+            <Link href={`/products/${p.slug}`} className="group grid grid-cols-[3.75rem_minmax(0,1fr)_auto] items-baseline gap-3 py-3">
               <span className="figures text-sm font-bold">{p.drop ? pieceCode(p.drop.number, p.drop.code) : ""}</span>
               <span className={`truncate font-semibold group-hover:underline ${p.availability === "sold_out" ? "text-muted line-through" : ""}`}>{p.name}</span>
               <span className="figures text-sm font-bold">{formatNaira(p.price)}</span>
@@ -170,7 +173,7 @@ function Contents({ pieces, drop }: { pieces: Piece[]; drop: DropSummary | null 
         ))}
       </ol>
       <Link href={drop ? `/drops/${drop.number}` : "/shop"} className="link-arrow mt-4 self-start">
-        {drop ? "See the whole drop" : "Shop all"}
+        {pieces.length > CONTENTS_SHOWN ? `See all ${pieces.length} pieces` : drop ? "See the whole drop" : "Shop all"}
       </Link>
     </nav>
   );
