@@ -73,7 +73,7 @@ export function TransferPanel({
 
           <label className="block">
             <span className="label mb-2 block text-ink-soft">Transfer reference</span>
-            <input name="payerReference" className="input" autoComplete="off" aria-invalid={!!state.fieldErrors?.payerReference} />
+            <input name="payerReference" className="input" autoComplete="off" autoCapitalize="characters" spellCheck={false} enterKeyHint="send" aria-invalid={!!state.fieldErrors?.payerReference} />
             <span className={`mt-1 block text-xs ${state.fieldErrors?.payerReference ? "text-danger" : "text-muted"}`}>
               {state.fieldErrors?.payerReference ?? "In your bank app or SMS receipt, usually called Transaction ID, Session ID or Reference."}
             </span>

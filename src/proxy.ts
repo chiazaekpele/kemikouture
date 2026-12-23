@@ -24,6 +24,7 @@ const shop = auth.middleware({
     "/opengraph-image",
     "/icon",
     "/robots.txt",
+    "/manifest.webmanifest",
     "/sitemap.xml",
   ],
 });
