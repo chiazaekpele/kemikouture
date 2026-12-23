@@ -153,10 +153,10 @@ function PriceSticker({ piece }: { piece: Piece }) {
   );
 }
 
-/** Desktop: the drop's contents page beside the cover, every piece with its code and price. */
+/** The drop's contents page: beside the cover on desktop, under it on phones. Every piece with its code and price. */
 function Contents({ pieces, drop }: { pieces: Piece[]; drop: DropSummary | null }) {
   return (
-    <nav aria-label="In this drop" className="hidden min-h-0 flex-1 lg:flex lg:flex-col">
+    <nav aria-label="In this drop" className="flex min-h-0 flex-1 flex-col">
       <h2 className="title-section border-b-2 border-ink pb-3">Contents</h2>
       <ol className="min-h-0 flex-1 divide-y divide-ink/15 overflow-y-auto">
         {pieces.map((p) => (
