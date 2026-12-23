@@ -24,9 +24,9 @@ export async function signIn(page: Page, identifier: string, redirectTo = "/acco
   await page.getByRole("button", { name: "Sign in" }).click();
 }
 
-/** Buys the first in-stock size of the seeded Sample Dress B with the test provider. */
+/** Buys the first in-stock size of the seeded Satin slip dress with the test provider. */
 export async function buyDress(page: Page) {
-  await page.goto("/products/sample-dress-b");
+  await page.goto("/products/satin-slip-dress");
   await page.getByRole("group", { name: /^Size/ }).locator("[role=radio]:not([aria-label*='sold out'])").first().click();
   await page.getByRole("button", { name: "Add to bag" }).click();
   await page.getByRole("dialog", { name: "Added to bag" }).getByRole("link", { name: "Checkout" }).click();

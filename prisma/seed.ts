@@ -1,5 +1,6 @@
 // DEVELOPMENT FIXTURES ONLY (TRD §5.5, PRD §10).
-// Every record is labelled as a sample and removed by `npm run db:unseed`.
+// They read like real stock (no "sample" labels) so the layout can be judged;
+// every record is tracked in prisma/sample-data.ts and removed by `npm run db:unseed`.
 // Category names follow the product types on Kemikouture's discovery form
 // (dresses, tops, skirts). Pieces sit in two sample drops: one released, one coming.
 import { config } from "dotenv";
@@ -11,7 +12,7 @@ if (process.env.NODE_ENV === "production") {
 }
 
 const { db } = await import("../src/lib/db");
-const { removeSampleData, SAMPLE_MARK } = await import("./sample-data");
+const { recordSampleData, removeSampleData } = await import("./sample-data");
 
 await removeSampleData(db);
 
@@ -22,15 +23,16 @@ const categories = [
 ];
 
 const dropIds = {
-  1: (await db.drop.create({ data: { number: 1, title: "Sample drop", liveAt: new Date(Date.now() - 2 * 86_400_000), releasedAt: new Date(Date.now() - 2 * 86_400_000) } })).id,
-  2: (await db.drop.create({ data: { number: 2, title: "Sample drop", liveAt: new Date(Date.now() + 5 * 86_400_000 + 3_600_000 * 3) } })).id,
+  1: (await db.drop.create({ data: { number: 1, liveAt: new Date(Date.now() - 2 * 86_400_000), releasedAt: new Date(Date.now() - 2 * 86_400_000) } })).id,
+  2: (await db.drop.create({ data: { number: 2, liveAt: new Date(Date.now() + 5 * 86_400_000 + 3_600_000 * 3) } })).id,
 };
 const dropCodes = { 1: 0, 2: 0 };
 
 const catIds: Record<string, string> = {};
+const productIds: string[] = [];
 for (const [i, c] of categories.entries()) {
   const row = await db.category.create({
-    data: { ...c, description: `${SAMPLE_MARK} Development category.`, sortOrder: i },
+    data: { ...c, sortOrder: i },
   });
   catIds[c.slug] = row.id;
 }
@@ -56,16 +58,16 @@ type Spec = {
 
 const specs: Spec[] = [
   // Drop 1: thrift one-offs (one size, one piece) and restocked new items.
-  { label: "Cardigan A", category: "tops", price: 2200, sizes: ["S", "M", "L"], colours: ["Plum", "Black"], stock: () => 3, drop: 1, star: true },
-  { label: "Thrift dress A", category: "dresses", price: 4500, sizes: ["M"], stock: () => 1, drop: 1 },
-  { label: "Thrift dress B", category: "dresses", price: 5000, sizes: ["L"], stock: () => 0, drop: 1 },
-  { label: "Top A", category: "tops", price: 3000, sizes: ["S", "M", "L"], colours: ["Pink", "White"], stock: (i) => (i % 2 ? 4 : 1), drop: 1 },
-  { label: "Skirt A", category: "skirts", price: 3500, sizes: ["S", "M"], colours: ["Black"], stock: () => 2, drop: 1 },
-  { label: "Thrift top B", category: "tops", price: 1800, sizes: ["S"], stock: () => 1, drop: 1 },
-  { label: "Dress C", category: "dresses", price: 6500, sizes: ["S", "M", "L", "XL"], colours: ["Pink"], stock: () => 5, drop: 1 },
-  { label: "Thrift skirt B", category: "skirts", price: 2500, sizes: ["M"], stock: () => 1, drop: 1 },
+  { label: "Button cardigan", category: "tops", price: 2200, sizes: ["S", "M", "L"], colours: ["Plum", "Black"], stock: () => 3, drop: 1, star: true },
+  { label: "Floral midi dress", category: "dresses", price: 4500, sizes: ["M"], stock: () => 1, drop: 1 },
+  { label: "Polka dot tea dress", category: "dresses", price: 5000, sizes: ["L"], stock: () => 0, drop: 1 },
+  { label: "Ribbed crop top", category: "tops", price: 3000, sizes: ["S", "M", "L"], colours: ["Pink", "White"], stock: (i) => (i % 2 ? 4 : 1), drop: 1 },
+  { label: "Pleated mini skirt", category: "skirts", price: 3500, sizes: ["S", "M"], colours: ["Black"], stock: () => 2, drop: 1 },
+  { label: "Lace cami top", category: "tops", price: 1800, sizes: ["S"], stock: () => 1, drop: 1 },
+  { label: "Satin slip dress", category: "dresses", price: 6500, sizes: ["S", "M", "L", "XL"], colours: ["Pink"], stock: () => 5, drop: 1 },
+  { label: "Denim midi skirt", category: "skirts", price: 2500, sizes: ["M"], stock: () => 1, drop: 1 },
   // Drop 2 is announced but not released, so its pieces stay drafts.
-  { label: "Dress D", category: "dresses", price: 7000, sizes: ["M", "L"], colours: ["White"], stock: () => 3, drop: 2 },
+  { label: "Wrap dress", category: "dresses", price: 7000, sizes: ["M", "L"], colours: ["White"], stock: () => 3, drop: 2 },
 ];
 
 function cartesian<T>(lists: T[][]): T[][] {
@@ -73,15 +75,13 @@ function cartesian<T>(lists: T[][]): T[][] {
 }
 
 for (const [n, spec] of specs.entries()) {
-  const name = `Sample ${spec.label} — not for sale`;
-  const slug = `sample-${spec.label.toLowerCase().replace(/\s+/g, "-")}`;
+  const name = spec.label;
+  const slug = spec.label.toLowerCase().replace(/\s+/g, "-");
   const product = await db.product.create({
     data: {
       name,
       slug,
-      description: `${SAMPLE_MARK} Development fixture. This is not a real Kemikouture product, price or photo.`,
-      fabric: "Sample fabric description.",
-      care: "Sample care instructions.",
+      description: "",
       status: spec.drop === 2 ? "DRAFT" : "ACTIVE",
       isFeatured: Boolean(spec.star),
       ...(spec.drop ? { dropId: dropIds[spec.drop], dropCode: ++dropCodes[spec.drop] } : {}),
@@ -90,6 +90,7 @@ for (const [n, spec] of specs.entries()) {
       categories: { create: { categoryId: catIds[spec.category] } },
     },
   });
+  productIds.push(product.id);
 
   const optionDefs: { name: string; values: { value: string; swatchHex?: string }[] }[] = [];
   if (spec.sizes) optionDefs.push({ name: "Size", values: spec.sizes.map((value) => ({ value })) });
@@ -139,11 +140,18 @@ for (const [n, spec] of specs.entries()) {
 
 // Sample delivery zones. Real locations, rates and timelines are PRD O-5.
 const { NIGERIAN_STATES } = await import("../src/lib/nigeria");
-await db.deliveryZone.createMany({
+const zones = await db.deliveryZone.createManyAndReturn({
   data: [
-    { name: `${SAMPLE_MARK} Lagos delivery`, states: ["Lagos"], fee: 3_000_00, etaText: "Sample: 1–3 working days", sortOrder: 0 },
-    { name: `${SAMPLE_MARK} Other states`, states: NIGERIAN_STATES.filter((s) => s !== "Lagos"), fee: 6_500_00, etaText: "Sample: 3–7 working days", sortOrder: 1 },
+    { name: "Lagos delivery", states: ["Lagos"], fee: 3_000_00, etaText: "1–3 working days", sortOrder: 0 },
+    { name: "Other states", states: NIGERIAN_STATES.filter((s) => s !== "Lagos"), fee: 6_500_00, etaText: "3–7 working days", sortOrder: 1 },
   ],
+});
+
+await recordSampleData(db, {
+  products: productIds,
+  categories: Object.values(catIds),
+  drops: Object.values(dropIds),
+  zones: zones.map((z) => z.id),
 });
 
 console.log(`Seeded ${specs.length} sample products and ${categories.length} categories.`);

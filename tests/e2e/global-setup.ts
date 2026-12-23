@@ -10,7 +10,7 @@ export default async function globalSetup() {
   await client.query(`
     UPDATE "Variant" v SET "stockOnHand" = 5
     FROM "Product" p
-    WHERE p.id = v."productId" AND p.slug = 'sample-dress-b' AND v.sku LIKE 'SAMPLE-%'
+    WHERE p.id = v."productId" AND p.slug = 'satin-slip-dress' AND v.sku LIKE 'SAMPLE-%'
       AND v."stockReserved" = 0`);
   await client.query(`DELETE FROM "RateLimitHit" WHERE key LIKE 'sign-up:%' OR key LIKE 'sign-in:%'`);
   await client.end();

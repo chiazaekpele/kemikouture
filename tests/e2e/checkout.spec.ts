@@ -2,10 +2,10 @@ import { expect, test, type Page } from "@playwright/test";
 import { signUp as signUpHelper } from "./helpers";
 
 // Full purchase journey with the development test payment provider.
-// Uses the seeded "Sample Dress B" (sizes S/M/L, one colour).
+// Uses the seeded "Satin slip dress" (sizes S to XL, one colour).
 
 async function signUp(page: Page) {
-  return signUpHelper(page, "/products/sample-dress-b");
+  return signUpHelper(page, "/products/satin-slip-dress");
 }
 
 async function addSizeToBagAndCheckout(page: Page) {
@@ -62,11 +62,11 @@ test("declined card cancels the order and keeps the bag", async ({ page }) => {
   await page.getByRole("link", { name: "Return to bag" }).click();
   await expect(page.getByRole("heading", { name: "Your bag" })).toBeVisible();
   // Role queries skip routes Next.js keeps hidden for back-navigation.
-  await expect(page.getByRole("link", { name: "Sample Dress B — not for sale" }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "Satin slip dress" }).first()).toBeVisible();
 });
 
 test("signed-out shopper is asked to sign in at checkout", async ({ page }) => {
-  await page.goto("/products/sample-skirt-a");
+  await page.goto("/products/pleated-mini-skirt");
   await page.getByRole("radio", { name: "M", exact: true }).click();
   await page.getByRole("radio", { name: "Indigo" }).click();
   await page.getByRole("button", { name: "Add to bag" }).click();

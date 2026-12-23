@@ -206,7 +206,7 @@ test("owner prices delivery by Lagos LGA and by state", async ({ page }) => {
   await expect(states.getByRole("status")).toHaveText("Saved.", { timeout: 60_000 });
 
   // A customer in Ogun now sees that price at checkout.
-  await page.goto("/products/sample-dress-b");
+  await page.goto("/products/satin-slip-dress");
   await page.getByRole("group", { name: /^Size/ }).locator("[role=radio]:not([aria-label*='sold out'])").first().click();
   await page.getByRole("button", { name: "Add to bag" }).click();
   await page.getByRole("dialog", { name: "Added to bag" }).getByRole("link", { name: "Checkout" }).click();

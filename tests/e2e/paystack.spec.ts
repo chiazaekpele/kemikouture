@@ -7,7 +7,7 @@ test.skip(!process.env.PAYSTACK_E2E, "Set PAYSTACK_E2E=1 to run against Paystack
 
 test("buys a dress through Paystack test mode", async ({ page }) => {
   test.setTimeout(240_000);
-  await signUp(page, "/products/sample-dress-b");
+  await signUp(page, "/products/satin-slip-dress");
   await page.getByRole("group", { name: /^Size/ }).locator("[role=radio]:not([aria-label*='sold out'])").first().click();
   await page.getByRole("button", { name: "Add to bag" }).click();
   await page.getByRole("dialog", { name: "Added to bag" }).getByRole("link", { name: "Checkout" }).click();

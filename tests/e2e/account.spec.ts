@@ -21,7 +21,7 @@ test("saving while signed out completes after sign-in", async ({ page, context }
   const email = await signUp(page, "/account");
   await context.clearCookies();
 
-  await page.goto("/products/sample-top-a");
+  await page.goto("/products/ribbed-crop-top");
   await page.getByRole("button", { name: "Add to wishlist" }).click();
   await expect(page).toHaveURL(/\/auth\/sign-in/, { timeout: 30_000 });
   await page.getByLabel("Username").fill(email);
@@ -30,7 +30,7 @@ test("saving while signed out completes after sign-in", async ({ page, context }
   await expect(page.getByRole("button", { name: "In your wishlist" })).toBeVisible({ timeout: 30_000 });
 
   await page.goto("/wishlist");
-  await expect(page.getByRole("link", { name: /Sample Top A/ }).first()).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("link", { name: /Ribbed crop top/ }).first()).toBeVisible({ timeout: 30_000 });
 });
 
 test("addresses can be added, made default and deleted", async ({ page }) => {
