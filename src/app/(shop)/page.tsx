@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CoverImage } from "@/components/content/cover-image";
+import { Countdown } from "@/components/content/countdown";
 import { Masthead } from "@/components/layout/logo";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { ProductCard } from "@/components/product/product-card";
@@ -24,7 +25,7 @@ export default async function HomePage() {
   return (
     <>
       <section aria-label="Cover" className="container-page pt-4 [container-type:inline-size] sm:pt-6">
-        <Masthead as="h1" className="-ml-[0.04em] text-pink" />
+        <Masthead as="h1" className="kk-enter-mast -ml-[0.04em] text-pink" />
         <IssueStrip drop={issue.drop} count={pieces.length} />
       </section>
 
@@ -99,7 +100,7 @@ function sizeRange(p: Piece) {
 function Cover({ copy, star }: { copy: SiteCopy; star: Piece | undefined }) {
   const second = star ? [star.name, sizeRange(star)].filter(Boolean).join(", ") : copy.heroSubtitle;
   return (
-    <div className="relative isolate flex aspect-[4/5] max-h-[calc(100svh-9rem)] min-h-[28rem] w-full flex-col justify-between overflow-hidden bg-wash sm:aspect-[5/6] lg:aspect-auto lg:h-[min(calc(100svh-15rem),56rem)] lg:max-h-none">
+    <div className="kk-enter-cover relative isolate flex aspect-[4/5] max-h-[calc(100svh-9rem)] min-h-[28rem] w-full flex-col justify-between overflow-hidden bg-wash sm:aspect-[5/6] lg:aspect-auto lg:h-[min(calc(100svh-15rem),56rem)] lg:max-h-none">
       <div className="absolute inset-0 -z-10">
         {star ? (
           <ProductImage
@@ -141,7 +142,7 @@ function Cover({ copy, star }: { copy: SiteCopy; star: Piece | undefined }) {
 /** Round price sticker, tilted, in the butter-to-lilac of the logo's ring. */
 function PriceSticker({ piece }: { piece: Piece }) {
   return (
-    <p className="absolute -top-28 right-3 grid size-24 -rotate-[8deg] place-items-center rounded-full border-2 border-ink bg-[linear-gradient(135deg,var(--color-butter),var(--color-lilac))] text-center leading-none text-ink sm:-top-32 sm:right-5 sm:size-28">
+    <p className="kk-enter-sticker absolute -top-28 right-3 grid size-24 -rotate-[8deg] place-items-center rounded-full border-2 border-ink bg-[linear-gradient(135deg,var(--color-butter),var(--color-lilac))] text-center leading-none text-ink sm:-top-32 sm:right-5 sm:size-28">
       <span>
         {piece.hasPriceRange && <span className="block text-[0.625rem] font-bold uppercase">From</span>}
         <span className="figures block text-xl font-black sm:text-2xl">{formatNaira(piece.price)}</span>
@@ -188,7 +189,14 @@ function NextDrop({ drop }: { drop: DropSummary }) {
           Next: {dropLabel(drop.number)}
           {drop.title && <em className="font-bold"> {drop.title}</em>}
         </p>
-        <p className="figures text-lg font-bold text-pink">{drop.liveAt ? dropTime(drop.liveAt) : "Coming soon"}</p>
+        <p className="figures flex flex-wrap items-baseline gap-x-3 text-lg font-bold text-pink">
+          {drop.liveAt ? dropTime(drop.liveAt) : "Coming soon"}
+          {drop.liveAt && (
+            <span className="text-paper">
+              <Countdown to={drop.liveAt.toISOString()} />
+            </span>
+          )}
+        </p>
       </div>
     </section>
   );
