@@ -2,18 +2,18 @@ import type { NextConfig } from "next";
 
 const isProd = process.env.NODE_ENV === "production";
 // HTTPS-only headers apply to real deployments, not local `next start` over http.
-const isHttpsDeploy = Boolean(process.env.VERCEL_ENV);
+const isHttpsDeploy = process.env.NETLIFY === "true";
 
 // Content Security Policy (TRD §12). Prerendered pages can't carry per-request
 // nonces, so inline scripts are allowed but every external origin is pinned.
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isProd ? "" : " 'unsafe-eval'"} https://va.vercel-scripts.com`,
+  `script-src 'self' 'unsafe-inline'${isProd ? "" : " 'unsafe-eval'"}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://res.cloudinary.com",
   "media-src 'self' https://res.cloudinary.com",
   "font-src 'self'",
-  "connect-src 'self' https://api.cloudinary.com https://vitals.vercel-insights.com",
+  "connect-src 'self' https://api.cloudinary.com",
   "frame-ancestors 'none'",
   "form-action 'self' https://checkout.paystack.com",
   "base-uri 'self'",

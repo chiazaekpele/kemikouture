@@ -3,8 +3,10 @@ import { paystack } from "./paystack";
 import { testProvider } from "./test-provider";
 import type { PaymentProvider } from "./types";
 
+// The simulated payment page works only in local development. Any built
+// deployment refuses it, whatever host it runs on.
 export function testPaymentsEnabled() {
-  return process.env.PAYMENT_PROVIDER === "test" && process.env.VERCEL_ENV !== "production";
+  return process.env.PAYMENT_PROVIDER === "test" && process.env.NODE_ENV !== "production";
 }
 
 export function getPaymentProvider(): PaymentProvider {

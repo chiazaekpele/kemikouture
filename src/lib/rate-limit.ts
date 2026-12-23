@@ -7,7 +7,9 @@ import { db } from "@/lib/db";
 
 export async function clientIp() {
   const h = await headers();
-  return h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
+  // Netlify sets x-nf-client-connection-ip itself; x-forwarded-for can carry
+  // values the visitor sent, so it is only the fallback (local development).
+  return h.get("x-nf-client-connection-ip") || h.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
 }
 
 /** Returns true if allowed. `limit` requests per `windowSeconds` for `key`. */

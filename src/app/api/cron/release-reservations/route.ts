@@ -3,7 +3,7 @@ import { isAuthorisedCron } from "@/lib/cron";
 import { db } from "@/lib/db";
 import { reconcileOrder } from "@/lib/orders/service";
 
-// Every 5 minutes: check every unpaid order with the payment provider, marking
+// Every 15 minutes (netlify/functions): check every unpaid order with the payment provider, marking
 // paid ones and cancelling those whose reservation expired (TRD §7.5).
 export async function GET(request: Request) {
   await connection();

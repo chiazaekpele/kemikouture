@@ -38,3 +38,6 @@ playwright-report/
 .impeccable/mocks/
 .impeccable/review/
 .impeccable/tmp/
+
+# Local Netlify folder
+.netlify
