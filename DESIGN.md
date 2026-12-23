@@ -41,9 +41,3 @@ No other colours, no greys standing in for tints, and no gradients outside the s
 ## Motion
 
 The motion is the existing view transitions (`components/motion.tsx`): the product photo morphs from grid to product page, and things fade and rise a few pixels. The header and menu links settle in. Nothing loops.
-
-## Screen sizes
-
-The browsing pages (header, home, drops, shop, product, Our story, footer) keep the desktop arrangement at every width and shrink to fit, at the owner's request: phones look like the desktop page, scaled. In `globals.css`, the `sm`–`2xl` breakpoints are set to near zero so they always apply, and the root font-size is `clamp(12px, 1.111vw, 16px)`, so everything sized in rem scales with the screen. Headlines and header links scale by `vw`. Two narrow-width adjustments keep things readable: the Contents column puts the price under the name, and shop filters fold into a Filters bar above the grid.
-
-Bag, checkout, account and admin are forms that must stack on a phone. They use the `f-sm`/`f-md`/`f-lg`/`f-xl` breakpoints, which keep the usual widths. Use those, not `sm:`/`lg:`, on any new form page.
