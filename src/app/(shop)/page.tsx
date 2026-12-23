@@ -30,7 +30,10 @@ export default async function HomePage() {
 
       <section aria-label={star ? star.name : "This week"} className="container-page mt-3 grid gap-x-8 gap-y-10 lg:mt-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <Cover copy={copy} star={star} />
-        {pieces.length > 1 && <Contents pieces={pieces} drop={issue.drop} />}
+        <div className="flex min-h-0 flex-col gap-8 lg:max-h-[min(calc(100svh-15rem),56rem)]">
+          {pieces.length > 1 && <Contents pieces={pieces} drop={issue.drop} />}
+          {copy.heroTitle && <p className="cover-line self-start bg-pink px-4 py-3 text-3xl sm:text-4xl">{copy.heroTitle}</p>}
+        </div>
       </section>
 
       {issue.upcoming && <NextDrop drop={issue.upcoming} />}
@@ -89,8 +92,8 @@ function sizeRange(p: Piece) {
 }
 
 /**
- * The star piece as the magazine cover: its photo to the fold, a pink cover
- * line, its name and sizes on a white slab, the price on a round sticker in the
+ * The star piece as the magazine cover: its photo to the fold, its name and
+ * sizes on a slab, the price on a round sticker in the
  * logo's ring colours, and the way to buy on a black bar across the bottom.
  */
 function Cover({ copy, star }: { copy: SiteCopy; star: Piece | undefined }) {
@@ -111,10 +114,7 @@ function Cover({ copy, star }: { copy: SiteCopy; star: Piece | undefined }) {
         )}
       </div>
 
-      <div className="flex flex-col items-start gap-3 p-3 sm:p-5">
-        {copy.heroTitle && (
-          <p className="cover-line max-w-[15ch] bg-pink px-3 py-2 text-[1.75rem] sm:text-4xl lg:text-5xl">{copy.heroTitle}</p>
-        )}
+      <div className="flex flex-col items-start p-3 sm:p-5">
         {second && <p className="cover-line max-w-[18ch] self-end bg-paper px-3 py-2 text-right text-xl sm:text-2xl">{second}</p>}
       </div>
 
@@ -155,7 +155,7 @@ function PriceSticker({ piece }: { piece: Piece }) {
 /** Desktop: the drop's contents page beside the cover, every piece with its code and price. */
 function Contents({ pieces, drop }: { pieces: Piece[]; drop: DropSummary | null }) {
   return (
-    <nav aria-label="In this drop" className="hidden lg:flex lg:max-h-[min(calc(100svh-15rem),56rem)] lg:flex-col">
+    <nav aria-label="In this drop" className="hidden min-h-0 flex-1 lg:flex lg:flex-col">
       <h2 className="title-section border-b-2 border-ink pb-3">Contents</h2>
       <ol className="min-h-0 flex-1 divide-y divide-ink/15 overflow-y-auto">
         {pieces.map((p) => (

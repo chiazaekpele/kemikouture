@@ -131,7 +131,7 @@ export function SiteCopyForm({ copy }: { copy: SiteCopy }) {
         title="Home page: cover"
         hint="The cover is the star piece of your latest drop (tick “Star piece” on a product). Its photo, name, sizes and price fill in by themselves."
       >
-        <TextArea label="Pink cover line" name="heroTitle" defaultValue={copy.heroTitle} rows={2} />
+        <TextArea label="Pink line beside the cover (under Contents)" name="heroTitle" defaultValue={copy.heroTitle} rows={2} />
         <TextArea label="Second cover line (only before your first drop)" name="heroSubtitle" defaultValue={copy.heroSubtitle} rows={2} />
         <PhotoField
           name="heroImage"
