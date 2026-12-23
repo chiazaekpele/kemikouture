@@ -39,7 +39,7 @@ export const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt
 
 function itemsTable(p: OrderEmailPayload) {
   const rows = p.items
-    .map((i) => `<tr><td style="padding:8px 0;border-bottom:1px solid #dccbb5">${esc(i.name)}<br><span style="color:#8c7462;font-size:13px">${esc(i.variantLabel)} × ${i.quantity}</span></td><td style="padding:8px 0;border-bottom:1px solid #dccbb5;text-align:right">${formatNaira(i.lineTotal)}</td></tr>`)
+    .map((i) => `<tr><td style="padding:8px 0;border-bottom:1px solid #f0b4d4">${esc(i.name)}<br><span style="color:#5d5660;font-size:13px">${esc(i.variantLabel)} × ${i.quantity}</span></td><td style="padding:8px 0;border-bottom:1px solid #f0b4d4;text-align:right">${formatNaira(i.lineTotal)}</td></tr>`)
     .join("");
   return `<table style="width:100%;border-collapse:collapse;font-size:14px">${rows}
 <tr><td style="padding:8px 0">Subtotal</td><td style="text-align:right">${formatNaira(p.subtotal)}</td></tr>

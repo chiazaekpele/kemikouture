@@ -57,8 +57,3 @@ export async function savePage(_prev: ActionState, formData: FormData): Promise<
   return { ok: true };
 }
 
-export async function markMessageHandled(messageId: string, handled: boolean) {
-  await requireOwner();
-  await db.contactMessage.update({ where: { id: z.string().min(1).max(64).parse(messageId) }, data: { handledAt: handled ? new Date() : null } });
-  revalidatePath("/admin/messages");
-}

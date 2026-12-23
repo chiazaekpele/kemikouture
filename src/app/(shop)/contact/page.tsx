@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/page-header";
-import { ContactForm } from "@/components/content/contact-form";
 import { getSiteSettings } from "@/lib/settings";
 
 export const metadata: Metadata = {
@@ -24,14 +23,15 @@ export default async function ContactPage() {
   return (
     <section className="container-page py-12 sm:py-16">
       <PageHeader title="Contact" />
-      <div className="mt-12 grid gap-14 lg:grid-cols-[1fr_1.4fr]">
+      <div className="mt-12">
+        {channels.length === 0 && socials.length === 0 && <p className="text-lg">Our contact details are coming soon.</p>}
         <div>
           {channels.length > 0 && (
             <ul className="space-y-5">
               {channels.map((c) => (
                 <li key={c.label}>
                   <p className="label text-ink-soft">{c.label}</p>
-                  <a href={c.href} className="mt-1 inline-block text-lg underline decoration-rule underline-offset-4 hover:text-ink hover:decoration-ink" {...(c.href.startsWith("https") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                  <a href={c.href} className="mt-1 inline-block text-lg underline decoration-pink underline-offset-4 hover:text-ink hover:decoration-ink" {...(c.href.startsWith("https") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                     {c.value}
                   </a>
                 </li>
@@ -49,7 +49,6 @@ export default async function ContactPage() {
             </div>
           )}
         </div>
-        <ContactForm />
       </div>
     </section>
   );

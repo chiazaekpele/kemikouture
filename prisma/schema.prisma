@@ -503,20 +503,6 @@ model EmailOutbox {
 
 // ─── Contact and abuse protection ───────────────────────────────────────────
 
-model ContactMessage {
-  id        String    @id @default(cuid(2))
-  name      String
-  email     String
-  phone     String?
-  subject   String?
-  message   String
-  orderRef  String?
-  handledAt DateTime?
-  createdAt DateTime  @default(now())
-
-  @@index([handledAt, createdAt])
-}
-
 /// Fixed-window counters for rate limiting public forms (TRD §12).
 model RateLimitHit {
   key         String

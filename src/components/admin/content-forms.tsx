@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useTransition } from "react";
-import { markMessageHandled, savePage, updateSettings, updateSiteCopy, type ActionState } from "@/lib/admin/content-actions";
+import { savePage, updateSettings, updateSiteCopy, type ActionState } from "@/lib/admin/content-actions";
 import type { SiteCopy } from "@/lib/content/site-copy";
 import { changeAdminPassword } from "@/lib/auth/admin-actions";
 import type { SiteSettings } from "@/lib/settings";
@@ -72,15 +72,6 @@ export function PageEditor({ slug, title, body, published }: { slug: string; tit
         <Result state={state} />
       </div>
     </form>
-  );
-}
-
-export function HandledToggle({ id, handled }: { id: string; handled: boolean }) {
-  const [pending, start] = useTransition();
-  return (
-    <button type="button" disabled={pending} onClick={() => start(() => markMessageHandled(id, !handled))} className="text-xs underline">
-      {handled ? "Mark as open" : "Mark as handled"}
-    </button>
   );
 }
 

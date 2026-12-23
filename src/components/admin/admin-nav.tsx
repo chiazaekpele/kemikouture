@@ -15,7 +15,6 @@ const links = [
   { href: "/admin/delivery", label: "Delivery fees" },
   { href: "/admin/content", label: "Site content" },
   { href: "/admin/pages", label: "Policy pages" },
-  { href: "/admin/messages", label: "Messages" },
   { href: "/admin/health", label: "Site health" },
   { href: "/admin/settings", label: "Settings" },
 ];
