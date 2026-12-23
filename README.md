@@ -2,7 +2,7 @@
 
 E-commerce website for Kemikouture clothing brand: affordable thrift and new women's clothing (dresses, tops, skirts and more), sold in drops.
 
-The brief is Kemikouture's answers on the "E-Commerce Website Discovery Form" (Google Drive, submitted 23 Dec 2026), kept in `docs/client-brief.md` with her logo and photos in `docs/client-assets/`. Product facts are in `PRODUCT.md`. Look: a glossy fashion magazine in her pink, white and black. Every drop is a new issue.
+The brief is Kemikouture's answers on the "E-Commerce Website Discovery Form" (Google Drive, submitted 23 Dec 2026), kept outside git in `private/` on the developer's machine (her form answers are private). Her logo and product photo are in `docs/client-assets/`. Product facts are in `PRODUCT.md`. Look: a glossy fashion magazine in her pink, white and black. Every drop is a new issue.
 
 ## Stack
 

@@ -41,3 +41,6 @@ playwright-report/
 
 # Local Netlify folder
 .netlify
+
+# Client's private brief and files (kept on this machine, never in git)
+private/
