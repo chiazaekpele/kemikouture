@@ -56,10 +56,13 @@ export default async function HomePage() {
       {(copy.featureTitle || copy.featureText) && (
         <section className="container-page mt-16 sm:mt-24">
           <div className="grid bg-pink text-ink md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+            {/* Set like a magazine's subscribe page: a big italic line, then the small print and the action under a rule. */}
             <div className="px-5 py-10 sm:px-10 sm:py-14">
-              {copy.featureTitle && <h2 className="title-page">{copy.featureTitle}</h2>}
-              {copy.featureText && <p className="mt-4 max-w-md text-lg leading-relaxed">{copy.featureText}</p>}
-              <Link href="/auth/sign-up" className="btn-primary mt-8">{copy.featureButton || "Create an account"}</Link>
+              {copy.featureTitle && <h2 className="cover-line text-5xl sm:text-6xl">{copy.featureTitle}</h2>}
+              <div className="mt-8 border-t-2 border-ink pt-6">
+                {copy.featureText && <p className="max-w-md text-lg leading-relaxed">{copy.featureText}</p>}
+                <Link href="/auth/sign-up" className="btn-primary mt-6">{copy.featureButton || "Create an account"}</Link>
+              </div>
             </div>
             {copy.featureImage && (
               <div className="relative aspect-[4/3] md:aspect-auto">
@@ -116,11 +119,15 @@ function Cover({ copy, star }: { copy: SiteCopy; star: Piece | undefined }) {
       </div>
 
       <div className="flex flex-col items-start p-3 sm:p-5">
-        {second && <p className="cover-line max-w-[18ch] self-end bg-paper px-3 py-2 text-right text-xl sm:text-2xl">{second}</p>}
+        {!star && second && <p className="cover-line max-w-[18ch] self-end bg-paper px-3 py-2 text-right text-xl sm:text-2xl">{second}</p>}
       </div>
 
       {star && (
         <div className="relative">
+          {/* A caption in the photo's bottom corner, clear of the garment. */}
+          {second && (
+            <p className="cover-line absolute bottom-full left-3 mb-3 max-w-[calc(100%-8.5rem)] bg-paper px-3 py-2 text-lg text-balance sm:left-5 sm:mb-5 sm:max-w-[60%] sm:text-2xl">{second}</p>
+          )}
           <PriceSticker piece={star} />
           <div className="flex items-center gap-3 bg-ink p-3 sm:p-4">
             <Link href={`/products/${star.slug}`} className="btn-pink flex-1 sm:flex-none sm:px-10">
