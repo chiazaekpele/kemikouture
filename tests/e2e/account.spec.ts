@@ -10,11 +10,12 @@ test("a purchase appears in order history with a tracking timeline", async ({ pa
   await page.goto("/account/orders");
   await page.getByRole("link", { name: new RegExp(orderNumber) }).click();
   await expect(page.getByRole("heading", { name: orderNumber })).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByText("Processing (done)")).toBeAttached();
-  await expect(page.getByText("In transit (not yet)")).toBeAttached();
-  // The checkout address was saved to the account.
+  // A bank transfer waits for the owner; the customer can get back to WhatsApp from here.
+  await expect(page.getByText("We’re checking your bank transfer.", { exact: false })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Message us on WhatsApp" })).toBeVisible();
+  // The sign-up address was saved to the account.
   await page.goto("/account/profile");
-  await expect(page.getByText("12 Sample Street").first()).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("12 Allen Avenue").first()).toBeVisible({ timeout: 30_000 });
 });
 
 test("saving while signed out completes after sign-in", async ({ page, context }) => {
@@ -24,8 +25,8 @@ test("saving while signed out completes after sign-in", async ({ page, context }
   await page.goto("/products/ribbed-crop-top");
   await page.getByRole("button", { name: "Add to wishlist" }).click();
   await expect(page).toHaveURL(/\/auth\/sign-in/, { timeout: 30_000 });
-  await page.getByLabel("Username").fill(email);
-  await page.getByLabel("Password").fill("E2e-Password-123");
+  await page.getByLabel("Email address").fill(email);
+  await page.locator("input[name=password]").fill("E2e-Password-123");
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(page.getByRole("button", { name: "In your wishlist" })).toBeVisible({ timeout: 30_000 });
 
@@ -41,14 +42,16 @@ test("addresses can be added, made default and deleted", async ({ page }) => {
   await page.getByLabel("Phone").last().fill("08011112222");
   await page.getByLabel("Street address").fill("1 Office Road");
   await page.getByLabel("City / town").fill("Abuja");
-  await page.getByRole("combobox", { name: /^State/ }).selectOption("FCT - Abuja");
+  const form = page.locator("form").filter({ has: page.getByRole("button", { name: "Save address" }) });
+  await form.locator("select[name=state]").selectOption({ index: 1 });
+  await form.locator("select[name=lga]").selectOption({ index: 1 });
   await page.getByRole("button", { name: "Save address" }).click();
   await expect(page.getByText("1 Office Road")).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByText("Default")).toBeVisible();
-
+  // The sign-up address stays the default; the new one can be deleted.
   page.on("dialog", (d) => d.accept());
-  await page.getByRole("button", { name: "Delete", exact: true }).click();
-  await expect(page.getByText("No saved addresses yet.")).toBeVisible({ timeout: 30_000 });
+  const office = page.getByRole("listitem").filter({ hasText: "1 Office Road" });
+  await office.getByRole("button", { name: "Delete", exact: true }).click();
+  await expect(page.getByText("1 Office Road")).toHaveCount(0, { timeout: 30_000 });
 });
 
 test("account deletion removes access", async ({ page }) => {

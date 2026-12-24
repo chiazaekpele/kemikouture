@@ -85,3 +85,15 @@ export async function buyDress(page: Page) {
   await expect(page.getByRole("heading", { name: "Now send it to us on WhatsApp." })).toBeVisible({ timeout: 30_000 });
   return orderNumber;
 }
+
+/** Signs up a fresh user, makes them the Owner and signs in at the admin's own entrance. */
+export async function signInAsOwner(page: Page) {
+  const email = await signUp(page, "/account");
+  await grantOwner(email);
+  await page.goto("/admin/sign-in");
+  await page.locator("input[name=email]").fill(email);
+  await page.locator("input[name=password]").fill(PASSWORD);
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible({ timeout: 60_000 });
+  return email;
+}
