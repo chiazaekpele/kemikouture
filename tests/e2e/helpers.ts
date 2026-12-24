@@ -77,12 +77,29 @@ export async function resetSiteCopy() {
   }
 }
 
+/**
+ * Fills in the transfer reference and, when uploads are on, a receipt
+ * screenshot, then sends them. The test receipt is deleted from Cloudinary
+ * straight away (only that one file: real receipts share the account).
+ */
+export async function sendTransferDetails(page: Page, reference: string) {
+  await page.getByLabel("Transfer reference").fill(reference);
+  const file = page.locator("input[type=file]");
+  let receipt = "";
+  if (await file.count()) {
+    await file.setInputFiles("public/placeholders/plum-button-cardigan-640.webp");
+    await expect(page.locator("input[name=receiptImageId]")).not.toHaveValue("", { timeout: 60_000 });
+    receipt = await page.locator("input[name=receiptImageId]").inputValue();
+  }
+  await page.getByRole("button", { name: "I’ve paid. Send my details" }).click();
+  await expect(page.getByRole("heading", { name: "Now send it to us on WhatsApp." })).toBeVisible({ timeout: 30_000 });
+  if (receipt) await deleteCloudinaryImage(receipt);
+}
+
 /** Places a bank-transfer order for the Satin slip dress and sends a reference, leaving it for the owner to confirm. */
 export async function buyDress(page: Page) {
   const orderNumber = await placeTransferOrder(page);
-  await page.getByLabel("Transfer reference").fill(`E2E${Date.now()}`);
-  await page.getByRole("button", { name: "I’ve paid. Send my details" }).click();
-  await expect(page.getByRole("heading", { name: "Now send it to us on WhatsApp." })).toBeVisible({ timeout: 30_000 });
+  await sendTransferDetails(page, `E2E${Date.now()}`);
   return orderNumber;
 }
 
@@ -104,6 +121,17 @@ export async function deleteCloudinaryFolder(prefix: string) {
   const { NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: cloud, CLOUDINARY_API_KEY: key, CLOUDINARY_API_SECRET: secret } = process.env;
   if (!cloud || !key || !secret || !prefix.startsWith("kemikouture/")) return;
   await fetch(`https://api.cloudinary.com/v1_1/${cloud}/resources/image/upload?prefix=${encodeURIComponent(prefix)}`, {
+    method: "DELETE",
+    headers: { Authorization: `Basic ${Buffer.from(`${key}:${secret}`).toString("base64")}` },
+  });
+}
+
+/** Test-only: deletes one uploaded image by its public id (never a folder of real uploads). */
+export async function deleteCloudinaryImage(publicId: string) {
+  loadEnv({ path: ".env.local" });
+  const { NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: cloud, CLOUDINARY_API_KEY: key, CLOUDINARY_API_SECRET: secret } = process.env;
+  if (!cloud || !key || !secret || !publicId.startsWith("kemikouture/")) return;
+  await fetch(`https://api.cloudinary.com/v1_1/${cloud}/resources/image/upload?public_ids[]=${encodeURIComponent(publicId)}`, {
     method: "DELETE",
     headers: { Authorization: `Basic ${Buffer.from(`${key}:${secret}`).toString("base64")}` },
   });

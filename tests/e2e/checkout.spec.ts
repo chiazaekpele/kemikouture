@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { grantOwner, PASSWORD, placeTransferOrder, signUp } from "./helpers";
+import { grantOwner, PASSWORD, placeTransferOrder, sendTransferDetails, signUp } from "./helpers";
 
 // Bank-transfer checkout: the customer pays, sends their reference and gets a
 // pre-filled WhatsApp message; the owner confirms or rejects it in the admin.
@@ -7,9 +7,7 @@ import { grantOwner, PASSWORD, placeTransferOrder, signUp } from "./helpers";
 
 async function sendReference(page: Page, reference: string) {
   await expect(page.getByText("0123456789")).toBeVisible();
-  await page.getByLabel("Transfer reference").fill(reference);
-  await page.getByRole("button", { name: "I’ve paid. Send my details" }).click();
-  await expect(page.getByRole("heading", { name: "Now send it to us on WhatsApp." })).toBeVisible({ timeout: 30_000 });
+  await sendTransferDetails(page, reference);
 }
 
 async function adminOrder(browserPage: Page, orderNumber: string) {

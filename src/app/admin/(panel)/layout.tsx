@@ -19,10 +19,10 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
             <Suspense fallback={<span className="size-10" />}>
               <AdminMenu />
             </Suspense>
-            <Link href="/admin" className="font-display text-xl">{site.name} <span className="text-rule">admin</span></Link>
+            <Link href="/admin" className="whitespace-nowrap font-display text-lg sm:text-xl">{site.name}<span className="hidden text-rule sm:inline"> admin</span></Link>
           </div>
-          <div className="flex items-center gap-5">
-            <Link href="/" className="text-sm text-rule hover:text-paper">View shop →</Link>
+          <div className="flex items-center gap-4 whitespace-nowrap sm:gap-5">
+            <Link href="/" className="text-sm text-rule hover:text-paper">View shop<span className="hidden sm:inline"> →</span></Link>
             <SignOutButton redirectTo="/admin/sign-in" className="text-sm text-rule hover:text-paper" />
           </div>
         </div>

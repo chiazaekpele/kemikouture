@@ -92,8 +92,8 @@ async function OrderDetail({ params }: Pick<PageProps<"/admin/orders/[orderNumbe
           <Card title="History">
             <ol className="space-y-3 text-sm">
               {order.events.map((e) => (
-                <li key={e.id} className="flex gap-3">
-                  <span className="w-36 shrink-0 text-xs text-muted">{dateFmt.format(e.createdAt)}</span>
+                <li key={e.id} className="flex flex-col gap-0.5 sm:flex-row sm:gap-3">
+                  <span className="text-xs text-muted sm:w-36 sm:shrink-0">{dateFmt.format(e.createdAt)}</span>
                   <span>
                     {e.toStatus ? <strong>{STATUS_LABEL[e.toStatus]}</strong> : <strong className="capitalize">{e.type.replace(/_/g, " ")}</strong>}
                     {e.note && <span className="text-body/80">: {e.note}</span>}

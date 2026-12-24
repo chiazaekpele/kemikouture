@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { Children, cloneElement, isValidElement, useId, type ReactElement } from "react";
 import { PasswordInput } from "@/components/ui/password-input";
 
 // Small shared pieces for admin screens: dense and readable, in the same
@@ -22,25 +22,45 @@ export function Card({ title, children, className = "" }: { title?: string; chil
   );
 }
 
+/**
+ * On phones each row becomes a card: the first cell is its title and every
+ * other cell is a line with its column name beside it (taken from `head`), so
+ * nothing is squeezed or cut off. From tablet width up it is a normal table.
+ */
 export function Table({ head, children }: { head: string[]; children: React.ReactNode }) {
+  const rows = Children.map(children, (row) => {
+    if (!isValidElement<{ children?: React.ReactNode }>(row)) return row;
+    const cells = Children.map(row.props.children, (cell, i) =>
+      isValidElement(cell) && cell.type === Td ? cloneElement(cell as ReactElement<{ label?: string }>, { label: head[i] }) : cell,
+    );
+    return cloneElement(row, {}, cells);
+  });
   return (
     <div className="overflow-x-auto rounded-none border border-rule bg-white">
-      <table className="w-full text-left text-sm">
-        <thead className="bg-wash/60">
+      <table className="w-full text-left text-sm max-md:block">
+        <thead className="bg-wash/60 max-md:hidden">
           <tr>
             {head.map((h) => (
               <th key={h} scope="col" className="label whitespace-nowrap px-4 py-3.5 text-[11px] text-ink-soft">{h}</th>
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-rule">{children}</tbody>
+        <tbody className="divide-y divide-rule max-md:block max-md:[&>tr]:block max-md:[&>tr]:px-4 max-md:[&>tr]:py-3">{rows}</tbody>
       </table>
     </div>
   );
 }
 
-export function Td({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <td className={`px-4 py-3 align-top ${className}`}>{children}</td>;
+export function Td({ children, className = "", label, colSpan }: { children: React.ReactNode; className?: string; label?: string; colSpan?: number }) {
+  return (
+    <td
+      data-label={label}
+      colSpan={colSpan}
+      className={`px-4 py-3 align-top max-md:grid max-md:grid-cols-[6.5rem_minmax(0,1fr)] max-md:items-baseline max-md:justify-items-start max-md:gap-3 max-md:px-0 max-md:py-1 max-md:before:text-xs max-md:before:text-muted max-md:before:content-[attr(data-label)] max-md:first:block max-md:first:pb-2 max-md:first:text-base max-md:first:before:hidden ${className}`}
+    >
+      {children}
+    </td>
+  );
 }
 
 const badge: Record<string, string> = {

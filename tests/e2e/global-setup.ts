@@ -12,6 +12,6 @@ export default async function globalSetup() {
     FROM "Product" p
     WHERE p.id = v."productId" AND p.slug = 'satin-slip-dress' AND v.sku LIKE 'SAMPLE-%'
       AND v."stockReserved" = 0`);
-  await client.query(`DELETE FROM "RateLimitHit" WHERE key LIKE 'sign-up:%' OR key LIKE 'sign-in:%'`);
+  await client.query(`DELETE FROM "RateLimitHit" WHERE key LIKE 'sign-up:%' OR key LIKE 'sign-in:%' OR key LIKE 'admin-sign-in:%' OR key LIKE 'checkout:%' OR key LIKE 'transfer:%' OR key LIKE 'receipt:%'`);
   await client.end();
 }
