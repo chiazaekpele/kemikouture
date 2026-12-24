@@ -397,3 +397,11 @@ html {
     animation: kk-stick 450ms cubic-bezier(0.34, 1.56, 0.64, 1) 650ms both;
   }
 }
+
+/* The home masthead is her logo pink, which is too light to read against the
+   pink page on its own (2.2:1). A thin ink outline, drawn under the fill so
+   the letters keep their pink, gives every letter a dark edge. */
+@utility masthead-outline {
+  -webkit-text-stroke: max(2px, 0.014em) var(--ink);
+  paint-order: stroke fill;
+}

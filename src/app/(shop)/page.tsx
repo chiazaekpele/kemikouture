@@ -25,7 +25,7 @@ export default async function HomePage() {
   return (
     <>
       <section aria-label="Cover" className="container-page pt-4 [container-type:inline-size] sm:pt-6">
-        <Masthead as="h1" className="kk-enter-mast -ml-[0.04em] text-pink" />
+        <Masthead as="h1" className="kk-enter-mast masthead-outline -ml-[0.04em] text-pink" />
         <IssueStrip drop={issue.drop} count={pieces.length} />
       </section>
 
