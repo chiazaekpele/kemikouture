@@ -111,13 +111,6 @@ export function SiteCopyForm({ copy }: { copy: SiteCopy }) {
   const [state, action, pending] = useActionState(updateSiteCopy, {});
   return (
     <form action={action} className="space-y-8">
-      <Section title="Top banner" hint="The thin line above the menu on every shop page.">
-        <Field label="Banner text" name="bannerText" defaultValue={copy.bannerText} className="sm:col-span-2" />
-        <label className="flex items-center gap-2 text-sm sm:col-span-2">
-          <input type="checkbox" name="bannerEnabled" defaultChecked={copy.bannerEnabled} className="size-4 accent-ink" /> Show the banner
-        </label>
-      </Section>
-
       <Section
         title="Home page: cover"
         hint="The cover is the star piece of your latest drop (tick “Star piece” on a product). Its photo, name, sizes and price fill in by themselves."

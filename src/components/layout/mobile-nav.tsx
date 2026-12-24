@@ -27,7 +27,7 @@ export function MobileNav({ items, categories }: { items: NavItem[]; categories:
   useEffect(() => {
     if (!open) return;
     // The sheet starts just below the header, wherever the header sits now
-    // (under the banner at the top of the page, or stuck to the top).
+    // (at the top of the page, or stuck to the top while scrolling).
     setTop(button.current?.closest("header")?.getBoundingClientRect().bottom ?? 64);
     sheet.current?.querySelector("a")?.focus({ preventScroll: true });
     const opener = button.current;

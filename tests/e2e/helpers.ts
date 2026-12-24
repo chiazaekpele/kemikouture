@@ -97,3 +97,14 @@ export async function signInAsOwner(page: Page) {
   await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible({ timeout: 60_000 });
   return email;
 }
+
+/** Test-only: removes the photos a test uploaded (Cloudinary is shared with real stock, so never leave test files behind). */
+export async function deleteCloudinaryFolder(prefix: string) {
+  loadEnv({ path: ".env.local" });
+  const { NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: cloud, CLOUDINARY_API_KEY: key, CLOUDINARY_API_SECRET: secret } = process.env;
+  if (!cloud || !key || !secret || !prefix.startsWith("kemikouture/")) return;
+  await fetch(`https://api.cloudinary.com/v1_1/${cloud}/resources/image/upload?prefix=${encodeURIComponent(prefix)}`, {
+    method: "DELETE",
+    headers: { Authorization: `Basic ${Buffer.from(`${key}:${secret}`).toString("base64")}` },
+  });
+}

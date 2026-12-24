@@ -27,7 +27,7 @@ npm run db:migrate       # create/apply Prisma migrations
 npm run db:seed          # sample products (labelled "Sample"), removed by npm run db:unseed
 ```
 
-`.env.local` (git-ignored) points at the Neon **dev** branch (`br-nameless-term-bo0vp63b`, its own Neon Auth), so local work and browser tests never touch the live shop. `.env.live` (git-ignored) holds the live (`main` branch) values for maintenance scripts, e.g. `set -a; . ./.env.live; set +a; npm run db:unseed`. Payments are bank transfers (`PAYMENT_PROVIDER=transfer`); `PAYMENT_PROVIDER=test` gives a simulated payment page in local development only. Photo and receipt uploads need `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET`. See `.env.example`.
+`.env.local` (git-ignored) points at the Neon **dev** branch (`br-nameless-term-bo0vp63b`, its own Neon Auth), so local work and browser tests never touch the live shop. `.env.live` (git-ignored) holds the live (`main` branch) values for maintenance scripts, e.g. `set -a; . ./.env.live; set +a; npm run db:unseed`. Payments are bank transfers (`PAYMENT_PROVIDER=transfer`); `PAYMENT_PROVIDER=test` gives a simulated payment page in local development only. Photo and receipt uploads use Cloudinary cloud `derhxxq6s` (an account shared with another shop, by the owner's choice), always under `kemikouture/` folders, via `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET`. Tests delete what they upload. See `.env.example`.
 
 ## Hosting
 

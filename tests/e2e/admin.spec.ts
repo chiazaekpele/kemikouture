@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { buyDress, grantOwner, PASSWORD, resetSiteCopy, signInAsOwner, signUp } from "./helpers";
+import { buyDress, deleteCloudinaryFolder, grantOwner, PASSWORD, resetSiteCopy, signInAsOwner, signUp } from "./helpers";
 
 // Multi-step owner journeys: allow for a slow link to the database.
 test.describe.configure({ timeout: 300_000 });
@@ -56,7 +56,7 @@ test("owner fulfils an order and issues a partial refund", async ({ browser }) =
   await ownerCtx.close();
 });
 
-test("owner creates a product with sizes and stock; it can't go on sale without a photo", async ({ page }) => {
+test("owner creates a product, uploads a photo and puts it on sale", async ({ page }) => {
   await signInAsOwner(page);
   const name = `E2E Wrap ${Date.now()}`;
   await page.goto("/admin/products/new");
@@ -67,32 +67,46 @@ test("owner creates a product with sizes and stock; it can't go on sale without 
   await page.locator("label").filter({ hasText: /^M$/ }).first().click();
   await page.getByRole("button", { name: "Continue: photos & stock" }).click();
   await expect(page.getByRole("heading", { name })).toBeVisible({ timeout: 60_000 });
+  const productId = page.url().split("/admin/products/")[1];
 
-  await page.getByRole("spinbutton", { name: "Quantity in stock, S" }).fill("3");
-  await page.getByRole("button", { name: "Save quantities" }).click();
-  await expect(page.getByText("3 available").first()).toBeVisible({ timeout: 60_000 });
+  try {
+    await page.getByRole("spinbutton", { name: "Quantity in stock, S" }).fill("3");
+    await page.getByRole("button", { name: "Save quantities" }).click();
+    await expect(page.getByText("3 available").first()).toBeVisible({ timeout: 60_000 });
 
-  // Photos need Cloudinary; without one the product stays a draft.
-  await expect(page.getByRole("button", { name: /put it on sale|publish/i }).first()).toBeDisabled();
+    // No photo yet, so it can't go on sale.
+    await expect(page.getByRole("button", { name: "Put it on sale" })).toBeDisabled();
+    await page.locator("input[type=file]").first().setInputFiles("public/placeholders/plum-button-cardigan-640.webp");
+    await expect(page.getByRole("button", { name: "Put it on sale" })).toBeEnabled({ timeout: 90_000 });
+    await page.getByRole("button", { name: "Put it on sale" }).click();
+    await expect(page.getByRole("button", { name: "Take it off sale" })).toBeVisible({ timeout: 60_000 });
 
-  // Tidy up: archive the test product.
-  page.on("dialog", (d) => d.accept());
-  await page.getByRole("button", { name: "Archive", exact: true }).click();
+    // The shop shows the Cloudinary photo.
+    const slug = name.toLowerCase().replace(/\s+/g, "-");
+    await page.goto(`/products/${slug}`);
+    await expect(page.getByRole("heading", { name })).toBeVisible({ timeout: 60_000 });
+    await expect(page.locator(`img[src*="res.cloudinary.com"][src*="kemikouture/products/${productId}"]`).first()).toBeVisible({ timeout: 30_000 });
+
+    // Tidy up: archive the test product.
+    await page.goto(`/admin/products/${productId}`);
+    page.on("dialog", (d) => d.accept());
+    await page.getByRole("button", { name: "Archive", exact: true }).click();
+  } finally {
+    await deleteCloudinaryFolder(`kemikouture/products/${productId}`);
+  }
 });
 
-test("owner edits the banner and the pink tagline in Site content", async ({ page }) => {
+test("owner edits the pink tagline in Site content", async ({ page }) => {
   await signInAsOwner(page);
   const stamp = Date.now();
   try {
     await page.goto("/admin/content");
-    await page.getByLabel("Banner text").fill(`E2E BANNER ${stamp}`);
     await page.getByLabel("Pink line beside the cover (under Contents)").fill(`E2E tagline ${stamp}`);
     await page.getByRole("button", { name: "Save site content" }).click();
     await expect(page.getByRole("status")).toHaveText("Saved.", { timeout: 60_000 });
 
     await page.goto("/");
     await expect(page.getByText(`E2E tagline ${stamp}`)).toBeVisible({ timeout: 60_000 });
-    await expect(page.getByRole("region", { name: "Announcement" })).toContainText(`E2E BANNER ${stamp}`);
   } finally {
     await resetSiteCopy();
   }

@@ -11,8 +11,6 @@ const line = (max: number, fallback: string) => z.string().trim().max(max).defau
 const image = z.string().trim().regex(/^(kemikouture\/site\/[\w/-]+)?$/, "Unexpected image id").default("");
 
 export const siteCopySchema = z.object({
-  bannerEnabled: z.boolean().default(true),
-  bannerText: line(120, "Order on the website and get your order faster"),
 
   heroImage: image,
   heroTitle: line(200, "The most affordable clothings, worth more than the price."),

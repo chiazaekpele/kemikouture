@@ -25,12 +25,12 @@ export async function updateSettings(_prev: ActionState, formData: FormData): Pr
 export async function updateSiteCopy(_prev: ActionState, formData: FormData): Promise<ActionState> {
   await requireOwner();
   const raw = Object.fromEntries(formData);
-  const parsed = siteCopySchema.safeParse({ ...raw, bannerEnabled: raw.bannerEnabled === "on" });
+  const parsed = siteCopySchema.safeParse(raw);
   if (!parsed.success) return { error: parsed.error.issues[0].message };
   await saveSiteCopy(parsed.data);
   // Read-your-own-writes: the next page load shows the new words, not the cached ones.
   updateTag("copy");
-  // The copy appears on prerendered pages (banner, footer), so expire those too.
+  // The copy appears on prerendered pages (home, footer), so expire those too.
   revalidatePath("/", "layout");
   return { ok: true };
 }

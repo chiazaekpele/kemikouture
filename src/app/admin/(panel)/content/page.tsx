@@ -21,7 +21,7 @@ async function Content() {
   return (
     <div className="space-y-4">
       <p className="max-w-2xl text-sm text-muted">
-        The words and hero photo on your home page, Our story page, banner and footer. Changes show on the site straight after you
+        The words and photos on your home page, Our story page and footer. Changes show on the site straight after you
         save. Clear a field to hide it. <Link href="/" target="_blank" className="underline">View the site ↗</Link>
       </p>
       <Card><SiteCopyForm copy={await getSiteCopy()} /></Card>
