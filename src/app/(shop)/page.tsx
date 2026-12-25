@@ -59,7 +59,7 @@ export default async function HomePage() {
             {/* Set like a magazine's subscribe page: a big italic line, then the small print and the action under a rule. */}
             <div className="px-5 py-10 sm:px-10 sm:py-14">
               {copy.featureTitle && <h2 className="cover-line text-5xl sm:text-6xl">{copy.featureTitle}</h2>}
-              <div className="mt-8 border-t-2 border-ink pt-6">
+              <div className={copy.featureTitle ? "mt-8 border-t-2 border-ink pt-6" : ""}>
                 {copy.featureText && <p className="max-w-md text-lg leading-relaxed">{copy.featureText}</p>}
                 <Link href="/auth/sign-up" className="btn-primary mt-6">{copy.featureButton || "Create an account"}</Link>
               </div>

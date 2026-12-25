@@ -20,7 +20,7 @@ export const siteCopySchema = z.object({
   newInTitle: line(60, "In this drop"),
 
   featureImage: image,
-  featureTitle: line(120, "Order here, get it faster."),
+  featureTitle: line(120, ""),
   featureText: line(300, "Make an account to track every order, see what you bought before and save pieces to your wishlist. We deliver worldwide."),
   featureButton: line(30, "Create an account"),
 
